@@ -7,46 +7,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a business-school case simulation: calm, serious, decision-focused.
-   IDEA: the "board pack" — a case memo with exhibits beside a live company dashboard.
-   PICTURE: the working sim itself: memo, decision form and KPI meters.
-   COLOUR and TYPE: ultraviolet (the startup's own name) as flat bands, lavender support, electric lime accent; Archivo + Source Serif 4 + Inter.
-   LAYOUT: month timeline across the top, memo/decision left, dashboard right; stacks on phones. */
+/* VOICE: a business-school case simulation: calm, serious, decision-focused, with game feedback.
+   IDEA: the case pack + management console: memo, exhibits, a live dashboard and a stage map.
+   PICTURE: the working sim: dashboard charts, decision forms, impact bars.
+   COLOUR and TYPE: ultraviolet bands (the startup's name), lavender support, electric lime accent; Archivo + Source Serif 4 + Inter.
+   LAYOUT: stage tracker across the top, tabbed console left, scoreboard rail right; stacks on phones. */
 :root{color-scheme:light dark;
---bg:light-dark(#fafaf8,#121019);--ink:light-dark(#16151c,#ecebf3);--mute:light-dark(#5d5a6b,#a9a5bb);
+--bg:light-dark(#f7f6fa,#121019);--ink:light-dark(#16151c,#ecebf3);--mute:light-dark(#5d5a6b,#a9a5bb);
 --line:light-dark(#e3e0ea,#2d2840);--card:light-dark(#ffffff,#1b1726);--soft:light-dark(#eeeafb,#231d38);
---uv:light-dark(#2e1f5e,#241a47);--uv2:#5b45b0;--lime:#c8f031;--pos:light-dark(#0d7680,#4fc3c9);--neg:light-dark(#b4233a,#ff7b8d)}
+--uv:light-dark(#2e1f5e,#241a47);--uv2:light-dark(#5b45b0,#9887ef);--lime:#c8f031;--pos:light-dark(#0d7680,#4fc3c9);--neg:light-dark(#b4233a,#ff7b8d);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--grid:light-dark(#ebe8f1,#2a2538)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}h2{font-size:clamp(22px,2.6vw,30px);font-weight:800}h3{font-size:18px;font-weight:700}
-button,input{font:inherit}
-.top{background:var(--uv);color:#fff;padding:14px max(4vw,16px)}
-.top .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:auto}
-.brand{font:800 20px Archivo,sans-serif;letter-spacing:.2px}.brand span{color:var(--lime)}
+button,input{font:inherit}a{color:var(--uv2)}
+.top{background:var(--uv);color:#fff;padding:12px max(4vw,16px) 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:auto}
+.brand{font:800 20px Archivo,sans-serif}.brand span{color:var(--lime)}
 .top small{color:#d6d0f0;font-size:13px}
-.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:1240px;margin:12px auto 0}
-.tl div{font-size:11.5px;color:#cfc8ee;padding:6px 2px 4px;border-top:4px solid #4a3a86;text-align:center;white-space:nowrap;overflow:hidden}
-.tl .y{font-weight:400}@media(max-width:600px){.tl .y{display:none}.tl div{font-size:10.5px}}
-.tl .done{border-color:#8f7fd6;color:#fff}.tl .now{border-color:var(--lime);color:#fff;font-weight:600}
-.wrap{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:1240px;margin:12px auto 0}
+.stages div{border-top:4px solid #4a3a86;padding:6px 4px 0;font-size:12.5px;color:#cfc8ee;line-height:1.3}
+.stages b{display:block;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stages .done{border-color:#8f7fd6}.stages .now{border-color:var(--lime)}.stages .now b{color:var(--lime)}
+.stages .st{color:var(--lime);letter-spacing:1px}
+@media(max-width:700px){.stages div{font-size:11px}.stages .m{display:none}}
+.wrap{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px}
+.wrap.full{grid-template-columns:minmax(0,1fr)}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,26px);margin-bottom:16px}
 .kicker{font-size:13px;color:var(--mute);margin-bottom:6px}
 .memo{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
 .memo p{margin:0 0 .9em;max-width:68ch}
 .memohead{font:13px/1.6 Inter,sans-serif;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;min-height:44px;font-size:15px}
 .tabs button[aria-selected=true]{background:var(--uv);color:#fff;border-color:var(--uv)}
+.tabs .dot{display:inline-block;width:8px;height:8px;border-radius:9px;background:var(--lime);margin-left:6px;vertical-align:middle}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
 .chip{font-size:12.5px;background:var(--soft);color:var(--ink);padding:3px 10px;border-radius:999px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mute);font-size:13px}
-td.n,th.n{text-align:right;white-space:nowrap}
-.note{font-size:13px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.note{font-size:13.5px;color:var(--mute)}.src{font-size:12.5px;color:var(--mute);margin:-4px 0 18px}
 fieldset{border:0;padding:0;margin:0 0 22px}
 legend{font:700 17px Archivo,sans-serif;margin-bottom:4px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:8px;cursor:pointer;background:var(--card)}
@@ -56,44 +62,82 @@ legend{font:700 17px Archivo,sans-serif;margin-bottom:4px}
 .opt b{font-weight:600}.opt .d{display:block;font-size:14px;color:var(--mute)}
 .cost{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--mute);padding-left:8px}
 .go{background:var(--lime);color:#16151c;border:0;border-radius:8px;padding:12px 22px;font-weight:700;min-height:46px;cursor:pointer}
-.go:focus-visible,.tabs button:focus-visible,.opt:focus-within,.ghost:focus-visible{outline:3px solid var(--uv2);outline-offset:2px}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 18px;min-height:46px;cursor:pointer}
+.go:focus-visible,.ghost:focus-visible,.tabs button:focus-visible,.opt:focus-within{outline:3px solid var(--uv2);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
 .err{color:var(--neg);font-size:14px}
-.side h3{margin-bottom:12px}
-.k{margin-bottom:14px}.k .l{display:flex;justify-content:space-between;font-size:14px;gap:8px}
-.k .v{font-weight:600;white-space:nowrap}.k .t{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:5px}
-.k .t i{display:block;height:100%;background:var(--uv2);border-radius:9px;transition:width .6s}
+.k{margin-bottom:12px}.k .l{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.k .v{font-weight:600;white-space:nowrap}.k .t{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:4px}
+.k .t i{display:block;height:100%;background:var(--uv2);border-radius:8px;transition:width .6s}
 .k.cash .t i{background:var(--lime)}
 .up{color:var(--pos)}.dn{color:var(--neg)}
-@media(prefers-reduced-motion:reduce){.k .t i{transition:none}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .lab{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tile .big{font:800 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .ch{font-size:13px;font-weight:600}
+.sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.fig{position:relative;min-height:300px}.fig.sm{min-height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.12);white-space:nowrap;z-index:2;display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.hb .tr{height:16px;background:var(--soft);border-radius:4px;position:relative}
+.hb .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.hb .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mute);opacity:.5}
+.hb .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0 18px}
 .ins div{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
-.ev{background:var(--uv);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.ev{background:var(--uv);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:16px}
 .ev b{color:var(--lime);font-family:Archivo,sans-serif}
-.item{border-bottom:1px solid var(--line);padding:12px 0}
-.item p{margin:0 0 6px}
+.ev .dl span{background:rgb(255 255 255/.14);color:#fff}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding:11px 0}
+.item p{margin:0 0 6px}.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.ic.g{background:var(--pos)}.ic.b{background:var(--neg)}.ic.z{background:var(--mute)}
 .dl{display:inline-flex;gap:6px;flex-wrap:wrap}
 .dl span{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}
-.hero{background:var(--uv);color:#fff;border-radius:12px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
-.hero p{color:#e6e1fa;max-width:60ch}
+.hero{background:var(--uv);color:#fff;border-radius:12px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:16px}
+.hero p{color:#e6e1fa;max-width:62ch}.hero .kicker{color:#cfc8ee}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero svg{width:100%;height:auto}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-.seed{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.grid2 .card{margin:0}
+.cc svg{width:100%;height:auto;max-height:130px;margin:6px 0 10px;display:block}
+.cc p{font-size:14.5px;margin:0 0 8px}.cc .use{font-size:12.5px;color:var(--uv2);font-weight:600}
+.obnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.obnav button{border:0;background:transparent;color:var(--mute);padding:8px 12px;border-radius:8px;cursor:pointer;min-height:44px;font-size:15px}
+.obnav button[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:600}
+.seed{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .seed input{width:120px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
 .grade{font:800 clamp(56px,9vw,96px)/1 Archivo,sans-serif;color:var(--lime)}
 textarea{width:100%;min-height:160px;font:13px/1.5 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
-a{color:var(--uv2)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.badge b{display:block;font-size:14px}.medal{width:38px;height:38px;flex:none}
+.stars{color:#d9a400;font-size:20px;letter-spacing:2px}.stars .o{color:var(--line)}
+.toast{background:var(--lime);color:#16151c;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-weight:600}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .5s ease-out}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.k .t i{transition:none}}
+.q{margin-bottom:18px}.q .fb{font-size:14px;margin-top:6px}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}
 .log li{font-size:14px;margin-bottom:6px}
+.side .card h3{margin-bottom:10px}
+.spend{display:grid;grid-template-columns:3em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.spend .tr{height:14px;background:var(--soft);border-radius:4px}.spend i{display:block;height:100%;background:var(--uv2);border-radius:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.scroll{overflow-x:auto}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top">
   <div class="row"><div class="brand">Full <span>Throttle</span></div><small id="where">An open-innovation simulation · TVS Motor × Ultraviolette, 2017–18</small></div>
-  <div class="tl" id="tl"></div>
+  <div class="stages" id="stages"></div>
 </header>
-<main class="wrap">
+<main class="wrap" id="wrap">
   <section id="main"></section>
   <aside class="side" id="side"></aside>
 </main>
@@ -101,22 +145,23 @@ a{color:var(--uv2)}
 {
 const MONTHS=['Jul 17','Aug','Sep','Oct','Nov','Dec','Jan 18','Feb','Mar','Apr','May','Jun 18'];
 const KN={CI:'Customer insight',TA:'Technology access & learning',PL:'Innovation pipeline',ST:'Startup trust',BC:'Board confidence'};
+const SH={CI:'Insight',TA:'Tech access',PL:'Pipeline',ST:'Trust',BC:'Board'};
+const KC={CI:'var(--s1)',TA:'var(--s2)',PL:'var(--s3)',ST:'var(--s4)',BC:'var(--s5)'};
 const T={vuca:'VUCA & weak signals · Sessions 1–3',pro:'Proactive vs reactive innovation · Session 6',dt:'Design thinking · Sessions 5–6, 9',lev:'Volume, variety, average · Session 10',modes:'Four modes of innovation · Session 10',pnp:'Accelerators / Plug and Play · Session 13',cvc:'Strategic vs financial CVC · Dushnitsky & Lenox (2006)',shark:'Sharks dilemma · Katila et al. (2008)',teece:'Complementary assets · Teece (1986)',rel:'Relational rents · Dyer & Singh (1998)',surv:'Survival before growth · Sessions 1, 8, 3M case',struct:'Separate structure & culture · ABC & IBM cases',acq:'Why not just acquire? · Sessions 1, 17',test:'Early, repeated market tests · Session 14',hack:'Hackathons as low-cost experiments · Session 18'};
-const BUDGET=60;const SH={CI:'Insight',TA:'Tech access',PL:'Pipeline',ST:'Trust',BC:'Board'};
-let S,view={tab:'brief',err:''};
+const BUDGET=60;
+const STAGES=['Sense the shift','Empathise & define','Ideate & choose','Structure the deal','Test & learn','Board review'];
+let S=null,view={ob:0,tab:'memo',err:'',quiz:{}},OBS=[];
 
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const cr=v=>'₹'+(Math.round(v*10)/10)+' Cr';
-const has=(k)=>S.f[k];
 
-function newGame(seed){
-  S={seed,rng:mulberry(seed),r:0,step:0,cash:BUDGET,k:{CI:30,TA:20,PL:25,ST:50,BC:60},f:{},ins:[],log:[],lessons:[],hist:[],ended:null,res:null,start:null};
-  view={tab:'brief',err:''};
+function newGame(seed,bonus){
+  S={seed,rng:mulberry(seed),r:0,step:0,cash:BUDGET,k:{CI:30,TA:20,PL:25,ST:50,BC:60+bonus},f:{},ins:[],log:[],lessons:[],hist:[],ended:null,res:null,start:null,stars:[],hint:[],spend:[],badges:{},reports:[],bonus};
+  S.start={...S.k};S.hist.push({lab:'Start',...S.k,cash:S.cash});
+  view={ob:0,tab:'memo',err:'',quiz:view.quiz};
 }
-
-/* ---------- round result collector ---------- */
 function Collector(){
   const items=[];
   return {items,d(delta,text,tag){
@@ -143,7 +188,7 @@ const ROUNDS=[
   ex:()=>`<h3>Exhibit 1 · Signals on the radar (illustrative)</h3><table><tr><th>Signal</th><th>What we see</th><th>VUCA lens</th></tr>
 <tr><td>Policy</td><td>Talk of EV targets and incentives, details unclear</td><td>Uncertain</td></tr><tr><td>Battery cost</td><td>Falling every year; supply mostly imported</td><td>Volatile</td></tr>
 <tr><td>Competitors</td><td>A rival has backed an EV startup</td><td>Complex</td></tr><tr><td>Customers</td><td>Interest is high, buying is low; reasons unknown</td><td>Ambiguous</td></tr></table>
-<h3>Exhibit 2 · Your dashboard</h3><p class="note">Five scores (0–100) plus cash. The board reviews them after every round. If Board confidence falls below 20, you are replaced. Spending more than your budget also costs you heavily.</p>`,
+<h3>Exhibit 2 · Lithium-ion battery pack prices, 2010–2016</h3><p class="note">Average pack price, US$ per kWh (real 2018 US$). Batteries are the biggest cost in an EV, so this curve decides when EVs become affordable.</p><div class="fig sm" data-chart="battery"></div><p class="src">Source: BloombergNEF Battery Price Survey, as reported by White &amp; Case (2019).</p>`,
   steps:[{fields:()=>[
     {id:'scan',type:'check',max:2,label:'Where will you spend your scanning budget? Pick up to 2.',options:[
       {v:'policy',t:'Track policy & regulation',d:'Follow government EV plans and incentive talks.',cost:2},
@@ -155,7 +200,7 @@ const ROUNDS=[
       {v:'pro',t:'Proactive, small bets',d:'Start small experiments early, keep the core safe.',cost:3},
       {v:'big',t:'Bet big now',d:'Announce a large EV programme and commit money upfront.',cost:15}]}],
     apply:(a,R)=>{
-      const sc=a.scan||[];
+      const sc=a.scan||[];S.f.scan=sc;
       if(sc.includes('policy')){S.f.policy=1;R.d({BC:4},'Policy tracking lets you brief the board on where regulation is heading.',T.vuca)}
       if(sc.includes('startups')){S.f.scouted=1;R.d({PL:8},'Scouting gives you a list of startups to work with, Ultraviolette among them.',T.modes)}
       if(sc.includes('riders')){S.f.riders=1;R.d({CI:10},'Field visits pick up weak signals that reports miss.',T.vuca)}
@@ -238,7 +283,7 @@ const ROUNDS=[
         ai:()=>R.d({PL:6,CI:-2},'AI lifts volume and the average, but the ideas look alike: variety drops.',T.lev),
         mix:()=>R.d({PL:12},'Best of both: humans explore early, AI screens later.',T.lev)})[a.idea]();
       const r=a.route;S.f.route=r;
-      const fit={performance:{cvc:2,acquire:1,accel:1,partner:0,inhouse:-1},commuter:{inhouse:2,accel:2,partner:1,cvc:-1,acquire:-2},none:{accel:1,inhouse:0,partner:0,cvc:-1,acquire:-2}}[S.f.need][r];
+      let fit={performance:{cvc:2,acquire:1,accel:1,partner:0,inhouse:-1},commuter:{inhouse:2,accel:2,partner:1,cvc:-1,acquire:-2},none:{accel:1,inhouse:0,partner:0,cvc:-1,acquire:-2}}[S.f.need][r];S.f.fit=fit;
       ({inhouse:()=>R.d({TA:5,BC:3},'In-house gives control, but EV know-how must be built from scratch.',T.modes),
         accel:()=>R.d({PL:12,ST:5,TA:4},'An accelerator opens a pipeline of startups at modest cost.',T.pnp),
         cvc:()=>R.d({TA:8,ST:5,PL:5},'A minority stake opens a window on new technology without buying the company.',T.cvc),
@@ -334,7 +379,7 @@ const ROUNDS=[
       {v:'bang',t:'Big reveal at a national auto show, no rider tests',cost:3},{v:'trials',t:'Repeated small rider trials',cost:1.5},{v:'wait',t:'Wait until the product is perfect'}]},
     {id:'ai',type:'radio',label:'Use AI to analyse trial and feedback data?',options:[{v:'yes',t:'Yes',cost:0.3},{v:'no',t:'No'}]}],
     apply:(a,R)=>{
-      const m=a.mech||[];const fin=S.f.obj==='fin';
+      const m=a.mech||[];const fin=S.f.obj==='fin';S.f.mech=m;S.f.test=a.test;
       if(m.includes('liaison'))R.d({TA:fin?2:7},fin?'A liaison helps a little, but a purely financial objective means nobody acts on the insights.':'The liaison turns startup learning into TVS decisions.',T.cvc);
       if(m.includes('joint'))R.d({TA:8,ST:['cvc','partner'].includes(S.f.route)?3:0},'Side-by-side work moves tacit know-how.',T.rel);
       if(m.includes('review'))R.d({TA:3},'Regular reviews keep everyone aligned.',T.rel);
@@ -345,7 +390,7 @@ const ROUNDS=[
       if(a.test==='wait')R.d({PL:-8,TA:-3},'Waiting for perfect lets rivals learn faster.',T.test);
       if(a.ai==='yes')R.d({CI:3,PL:2},'AI is strong in later stages: sorting feedback and checking feasibility.',T.lev);
       if(['cvc','partner'].includes(S.f.route)){ const t=S.f.terms||{};
-        const sharky=t.info==='full'||t.board==='seat'||t.excl==='yes'||S.f.ip==='tvs';
+        const sharky=t.info==='full'||t.board==='seat'||t.excl==='yes'||S.f.ip==='tvs';S.f.shark=sharky;
         if(sharky)R.d({ST:-12,TA:-5},'Trust check: the founders fear TVS will copy their battery design, so they start hiding details.',T.shark);
         else R.d({ST:5,TA:5},'Trust check: the founders feel safe, so they share more than the contract requires.',T.rel)}
     }}],
@@ -407,139 +452,256 @@ function cvcTerms(t,R){
   if(t.comm==='dist')R.d({CI:3},'Dealer access helps, though the startup could get this without giving up equity.',T.shark);
 }
 
+
+
+/* ---------- learning content ---------- */
+const HINTS=['Look before you leap. Scanning customers and startups pays off later, and big bets made before you know the customer worry the board.',
+'Pick methods that put you face to face with riders. A problem statement only counts if your research found evidence for it.',
+'Match the route to the problem you defined. Hackathons are cheap experiments; buying outright costs a premium and can drive founders away.',
+'Ask what the partner needs that only TVS can give. Avoid terms that make TVS look like a shark.',
+'Learning from a startup reaches TVS only through mechanisms like liaisons and joint teams. Test small and often.',
+'Stand by your partners in hard times, and keep the core business safe while you grow.'];
+
+const BADGES=[
+ {id:'prep',n:'Well prepared',d:'All 3 readiness questions right',ok:()=>S.bonus>=6},
+ {id:'scout',n:'Signal spotter',d:'Scanned two sources in Round 1',ok:()=>(S.f.scan||[]).length>=2},
+ {id:'field',n:'Field explorer',d:'Did real field research',ok:()=>(S.f.meth||[]).some(m=>m==='ride'||m==='dealer')},
+ {id:'evid',n:'Evidence-based',d:'Problem statement backed by research',ok:()=>S.f.need&&S.f.need!=='none'},
+ {id:'fit',n:'Right route',d:'Route fits the customer problem',ok:()=>S.f.fit>=2},
+ {id:'shark',n:'Not a shark',d:'Founders felt safe with TVS',ok:()=>S.f.shark===false},
+ {id:'window',n:'Window builder',d:'2+ learning mechanisms, not a pure financial bet',ok:()=>(S.f.mech||[]).length>=2&&S.f.obj!=='fin'},
+ {id:'lean',n:'Lean tester',d:'Tested with small rider trials',ok:()=>S.f.test==='trials'},
+ {id:'loyal',n:'Stood by them',d:'Kept backing the work in Round 6',ok:()=>['pro','mile','stake','contract','renew','full'].includes(S.f.next)},
+ {id:'surv',n:'Survivor',d:'Never overspent; board at 50+ at the end',ok:()=>S.ended==='done'&&!S.f.over&&S.k.BC>=50}];
+
+const QUIZ=[
+ {q:'According to Katila et al. (2008), which defence makes startups more willing to take money from a big company?',o:['Strong patents','Trade secrecy and taking corporate money later','Agreeing to exclusivity'],a:1,why:'Patents were not significant. Secrecy and timing (after VCs are in) protect the startup.'},
+ {q:'According to Dushnitsky & Lenox (2006), corporate venture capital creates value for the investor mainly when…',o:['the goal is strategic: a window on new technology','the goal is financial return','the investor buys a majority stake'],a:0,why:'Only strategically motivated CVC was linked to higher firm value.'},
+ {q:'Design thinking begins with…',o:['building a prototype','empathising with the customer','choosing the technology'],a:1,why:'Empathise first: soak up the customer\'s pain, then define the problem.'}];
+
+const svgT=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="currentColor" ${o}>${t}</text>`;
+const CONCEPTS=[
+ {t:'VUCA & weak signals',s:'Sessions 1–3',use:'Round 1',p:'The business world is Volatile, Uncertain, Complex and Ambiguous. Firms that scan early and pick up weak signals (from customers, startups, technology) survive shocks better.',svg:`<svg viewBox="0 0 240 110"><g fill="var(--soft)" stroke="var(--uv2)">${[[10,5],[125,5],[10,58],[125,58]].map(([x,y])=>`<rect x="${x}" y="${y}" width="105" height="46" rx="6"/>`).join('')}</g>${svgT(20,32,'Volatile')}${svgT(135,32,'Uncertain')}${svgT(20,85,'Complex')}${svgT(135,85,'Ambiguous')}</svg>`},
+ {t:'Proactive innovation & survival',s:'Sessions 1, 6, 8',use:'Rounds 1 and 6',p:'Innovating before a crisis gives a cushion to experiment calmly. But growth must never come at the cost of survival: the core business pays for the future.',svg:`<svg viewBox="0 0 240 110"><path d="M10 95 C60 90 90 40 230 20" stroke="var(--pos)" stroke-width="3" fill="none"/><path d="M10 95 C80 92 140 85 160 60 C175 45 200 70 230 90" stroke="var(--neg)" stroke-width="3" fill="none"/>${svgT(150,18,'Proactive')}${svgT(170,104,'Reactive')}</svg>`},
+ {t:'Design thinking',s:'Sessions 5–6, 9',use:'Rounds 2 and 5',p:'Empathise, define, ideate, prototype, test. Start with the customer\'s pain, frame the problem with evidence, and test early. It is not a straight line: stages run in parallel.',svg:`<svg viewBox="-12 0 264 110">${['Empathise','Define','Ideate','Prototype','Test'].map((w,i)=>`<path d="M${4+i*47} 35 h38 l8 15 l-8 15 h-38 l8 -15z" fill="${i<2?'var(--uv2)':'var(--soft)'}" stroke="var(--uv2)"/><text x="${20+i*47}" y="88" font-size="10" fill="currentColor" text-anchor="middle">${w}</text>`).join('')}</svg>`},
+ {t:'Volume, variety, average',s:'Session 10',use:'Round 3',p:'Three levers raise the number of good ideas: more ideas, more different ideas, and a better average idea. AI raises volume and average but cuts variety, so humans should lead early exploration.',svg:`<svg viewBox="0 0 240 110">${[0,1,2].map(i=>{const x=10+i*78;return `<path d="M${x} 90 Q${x+35} ${i===0?10:i===1?45:30} ${x+70} 90" fill="none" stroke="var(--uv2)" stroke-width="2"/><path d="M${x} 90 Q${x+35} 55 ${x+70} 90" fill="none" stroke="var(--s2)" stroke-dasharray="4 3" stroke-width="2"/><text x="${x+35}" y="106" font-size="11" text-anchor="middle" fill="currentColor">${['Volume','Variety','Average'][i]}</text>`}).join('')}</svg>`},
+ {t:'Four modes of innovation',s:'Session 10',use:'Round 3',p:'Specialist (internal R&D), Network (structured external partnerships), Venture (corporate venturing) and Community (crowds and outside knowledge). A firm managing innovation well uses all four.',svg:`<svg viewBox="0 0 240 110"><g fill="var(--soft)" stroke="var(--uv2)"><rect x="58" y="4" width="88" height="46" rx="6"/><rect x="150" y="4" width="88" height="46" rx="6"/><rect x="58" y="55" width="88" height="46" rx="6"/><rect x="150" y="55" width="88" height="46" rx="6"/></g>${svgT(68,31,'Specialist')}${svgT(160,31,'Network')}${svgT(68,82,'Venture')}${svgT(160,82,'Community')}<text x="10" y="30" font-size="10" fill="currentColor">Directed</text><text x="4" y="82" font-size="10" fill="currentColor">Self-sel.</text></svg>`},
+ {t:'Routes to a capability',s:'Sessions 13, 17, 18',use:'Rounds 3 and 4',p:'Hackathon, accelerator, partnership, minority stake (CVC), acquisition: each step adds commitment and control, but also cost and risk. Start with cheap experiments, then scale what works.',svg:`<svg viewBox="0 0 240 110">${['Hack','Accel.','Partner','Stake','Acquire'].map((w,i)=>`<rect x="${6+i*47}" y="${78-i*16}" width="42" height="${16+i*16}" rx="4" fill="${i===3?'var(--uv2)':'var(--soft)'}" stroke="var(--uv2)"/><text x="${27+i*47}" y="106" font-size="11" text-anchor="middle" fill="currentColor">${w}</text>`).join('')}${svgT(8,16,'More control, cost, risk →')}</svg>`},
+ {t:'The sharks dilemma',s:'Katila, Rosenberger & Eisenhardt (2008)',use:'Rounds 4 and 5',p:'Startups need what big firms have (money, factories) but fear being copied. They say yes when their needs are large, especially manufacturing, and when they can protect themselves through secrecy, later timing and VC co-investors.',svg:`<svg viewBox="0 0 240 110"><path d="M120 92 l-12 14 h24z" fill="var(--uv2)"/><path d="M20 70 L220 58" stroke="currentColor" stroke-width="3"/><rect x="24" y="44" width="70" height="24" rx="5" fill="var(--pos)"/><text x="59" y="60" font-size="11" fill="#fff" text-anchor="middle">Resources</text><rect x="146" y="32" width="70" height="24" rx="5" fill="var(--neg)"/><text x="181" y="48" font-size="11" fill="#fff" text-anchor="middle">Copy risk</text></svg>`},
+ {t:'Strategic corporate venture capital',s:'Dushnitsky & Lenox (2006)',use:'Rounds 4–6',p:'Corporate venture capital creates value for the investor when the goal is a window on new technology, and when the firm builds ways to absorb the learning (board observer seats, liaisons, joint teams). Purely financial CVC rarely creates value.',svg:`<svg viewBox="0 0 240 110"><rect x="10" y="20" width="100" height="70" rx="8" fill="var(--soft)" stroke="var(--pos)"/><rect x="130" y="20" width="100" height="70" rx="8" fill="var(--soft)" stroke="var(--neg)"/>${svgT(26,48,'Strategic','font-weight="700"')}${svgT(26,68,'value ↑')}${svgT(146,48,'Financial','font-weight="700"')}${svgT(146,68,'value ≈ 0')}</svg>`},
+ {t:'Complementary assets',s:'Teece (1986)',use:'Rounds 3–5',p:'Innovators often lose out to whoever owns the assets needed to commercialise: factories, suppliers, dealers. TVS owns these, and that is its bargaining power with a startup.',svg:`<svg viewBox="0 0 240 110"><path d="M20 25 h80 v20 a10 10 0 0 1 0 20 v20 h-80z" fill="var(--uv2)"/><path d="M120 25 h100 v60 h-100 v-20 a10 10 0 0 0 0 -20z" fill="var(--soft)" stroke="var(--uv2)"/><text x="58" y="60" font-size="11" fill="#fff" text-anchor="middle">Startup tech</text><text x="172" y="52" font-size="11" fill="currentColor" text-anchor="middle">TVS factories,</text><text x="172" y="66" font-size="11" fill="currentColor" text-anchor="middle">dealers</text></svg>`},
+ {t:'Relational rents',s:'Dyer & Singh (1998)',use:'Rounds 4–6',p:'Partners can create value neither could alone, through relation-specific investments, knowledge-sharing routines, complementary resources and trust-based governance.',svg:`<svg viewBox="0 0 240 110"><circle cx="90" cy="55" r="40" fill="var(--uv2)" opacity=".3"/><circle cx="150" cy="55" r="40" fill="var(--s2)" opacity=".3"/>${svgT(56,58,'TVS')}${svgT(160,58,'Startup')}<text x="120" y="59" font-size="11" text-anchor="middle" fill="currentColor" font-weight="700">rent</text></svg>`}];
+
 /* ---------- engine ---------- */
 const R=()=>ROUNDS[S.r];
-function stepsLive(){return R().steps.map((s,i)=>({s,i})).filter(o=>!o.s.when||o.s.when())}
 function curStep(){return R().steps[S.step]}
 function nextStepIdx(from){for(let i=from;i<R().steps.length;i++){const s=R().steps[i];if(!s.when||s.when())return i}return -1}
 function cost(a,fields){let c=0;for(const f of fields){const v=a[f.id];const sel=f.type==='check'?(v||[]):[v];for(const x of sel){const o=f.options.find(o=>String(o.v)===String(x));if(o&&o.cost)c+=o.cost}}return Math.round(c*10)/10}
-
 function readForm(fields){const a={};for(const f of fields){if(f.type==='check')a[f.id]=[...document.querySelectorAll(`input[name="${f.id}"]:checked`)].map(i=>i.value);else{const i=document.querySelector(`input[name="${f.id}"]:checked`);a[f.id]=i?i.value:null}}return a}
+const sumK=(items)=>{const o={CI:0,TA:0,PL:0,ST:0,BC:0,cash:0};items.forEach(i=>{for(const k in i.delta)o[k]=Math.round((o[k]+i.delta[k])*10)/10});return o};
+const netK=o=>Object.keys(KN).reduce((a,k)=>a+o[k],0);
 
 function submit(){
   const st=curStep(),fields=st.fields(),a=readForm(fields);
   for(const f of fields){ if(f.type==='radio'&&a[f.id]==null){view.err='Please answer: '+f.label;return draw()} if(f.type==='check'&&a[f.id].length>f.max){view.err=`Pick at most ${f.max} for: ${f.label}`;return draw()} if(f.id==='pilots'&&a.pilots.length!==2){view.err='Pick exactly 2 startups to pilot with.';return draw()} }
   view.err='';
-  if(!S.res){S.res={col:Collector(),before:{...S.k,cash:S.cash}}}
+  if(!S.res)S.res={col:Collector(),before:{...S.k,cash:S.cash}};
   const col=S.res.col,c=cost(a,fields);
   if(c)col.d({cash:-c},c>0?`Spent ${cr(c)} on this round's choices.`:`Received ${cr(-c)} from selling the stake.`);
   S.log.push({r:S.r+1,label:fields.map(f=>{const sel=f.type==='check'?a[f.id]:[a[f.id]];return f.label.replace(/\?.*$/,'?')+' → '+(sel.map(x=>{const o=f.options.find(o=>String(o.v)===String(x));return o?o.t.replace(/[“”]/g,''):x}).join('; ')||'none')})});
   st.apply.call(st,a,col);
   const nx=nextStepIdx(S.step+1);
   if(nx>=0){S.step=nx;view.tab='dec';return draw()}
+  const res=S.res,dec=sumK(col.items);
+  S.spend[S.r]=Math.max(0,-dec.cash);
   const ev=R().events[Math.floor(S.rng()*R().events.length)];
-  S.res.ev=ev.t;const evCol=Collector();ev.apply(evCol);S.res.evItems=evCol.items;
-  for(const k in S.k)S.k[k]=clamp(S.k[k]+Math.round((S.rng()-.5)*4));
+  res.ev=ev.t;const evCol=Collector();ev.apply(evCol);res.evItems=evCol.items;
+  const noise={};for(const k in S.k){const b=S.k[k],d=Math.round((S.rng()-.5)*4);S.k[k]=clamp(b+d);noise[k]=S.k[k]-b}res.noise=noise;
   if(S.cash<0&&!S.f.over){S.f.over=1;col.d({BC:-20},'You overspent the budget. The CFO freezes all new spending.',T.surv)}
   if(S.k.BC<20)S.ended='fired';
-  S.hist.push({r:S.r+1,...S.k,cash:S.cash});
+  const n=netK(sumK(col.items));let st2=n>=15?3:n>=6?2:n>=0?1:0;if(S.hint[S.r])st2=Math.min(st2,2);S.stars[S.r]=st2;res.net=n;
+  res.newB=[];for(const b of BADGES){if(!S.badges[b.id]&&b.id!=='surv'&&b.ok()){S.badges[b.id]=S.r+1;res.newB.push(b)}}
+  S.hist.push({lab:'R'+(S.r+1),...S.k,cash:S.cash});
+  S.reports[S.r]={...res,after:{...S.k,cash:S.cash},title:R().title};
   view.tab='res';draw();
 }
-function advance(){ S.res=null;S.step=0; if(S.ended||S.r===ROUNDS.length-1){S.ended=S.ended||'done';view.tab='end'} else {S.r++;S.step=nextStepIdx(0);view.tab='brief'} draw();window.scrollTo({top:0,behavior:'smooth'}) }
-
-function score(){const k=S.k;let s=.2*k.CI+.2*k.TA+.15*k.PL+.2*k.ST+.25*k.BC+Math.min(8,Math.max(0,S.cash)/3);if(S.f.over)s-=12;if(S.ended==='fired')s=Math.min(s,40);return Math.round(s)}
+function advance(){ S.res=null;S.step=0;
+  if(S.ended||S.r===ROUNDS.length-1){S.ended=S.ended||'done';const b=BADGES.find(x=>x.id==='surv');if(b.ok())S.badges.surv=6;view.tab='end'} else {S.r++;S.step=nextStepIdx(0);view.tab='memo'}
+  draw();window.scrollTo({top:0,behavior:'smooth'}) }
+function score(){const k=S.k;let s=.2*k.CI+.2*k.TA+.15*k.PL+.2*k.ST+.25*k.BC+Math.min(8,Math.max(0,S.cash)/3);if(S.f.over)s-=12;if(S.ended==='fired')s=Math.min(s,40);return Math.max(0,Math.round(s))}
 function grade(s){return s>=70?['A','Innovation leader']:s>=60?['B','Solid builder']:s>=50?['C','Cautious mover']:['D','Stalled']}
 
-/* ---------- views ---------- */
-function deltaChips(d){return `<span class="dl">${Object.entries(d).filter(([,v])=>v).map(([k,v])=>`<span class="${(v>0)?'up':'dn'}">${k==='cash'?'Cash '+(v>0?'+':'−')+cr(Math.abs(v)):SH[k]+' '+(v>0?'+':'')+v}</span>`).join('')}</span>`}
+/* ---------- charts ---------- */
+function lineChart(el,cfg){
+  const svg=el.querySelector('svg'),tip=el.querySelector('.tip');
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const narrow=W<520;
+    const m={l:44,r:narrow?14:cfg.series.length>1?108:20,t:14,b:28},n=cfg.labels.length,pw=W-m.l-m.r,ph=H-m.t-m.b;
+    const x=i=>m.l+(n<=1?pw/2:i*pw/(n-1)),y=v=>m.t+(1-(v-cfg.min)/(cfg.max-cfg.min))*ph;
+    let h=cfg.ticks.map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y(t)+4}" font-size="12" text-anchor="end" fill="var(--mute)">${cfg.fmt?cfg.fmt(t):t}</text>`).join('');
+    h+=cfg.labels.map((l,i)=>(narrow&&n>6&&i%2)?'':`<text x="${x(i)}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--mute)">${l}</text>`).join('');
+    const ends=[];
+    cfg.series.forEach(s=>{const v=s.values;h+=`<path d="${v.map((d,i)=>(i?'L':'M')+x(i)+' '+y(d)).join('')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      h+=v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="4" fill="${s.c}" stroke="var(--card)" stroke-width="2"/>`).join('');ends.push({y:y(v[v.length-1]),t:s.name+' '+(cfg.fmt?cfg.fmt(v[v.length-1]):v[v.length-1]),c:s.c})});
+    if(!narrow&&cfg.series.length>1){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+      h+=ends.map(e=>`<text x="${x(n-1)+10}" y="${e.y+4}" font-size="12" fill="var(--ink)">${esc(e.t)}</text>`).join('')}
+    if(cfg.series.length===1&&n>1){const v=cfg.series[0].values;h+=(cfg.endOnly?[n-1]:[0,n-1]).map(i=>`<text x="${x(i)}" y="${y(v[i])-10}" font-size="12" text-anchor="${i?'end':'start'}" fill="var(--ink)" font-weight="600">${cfg.fmt?cfg.fmt(v[i]):v[i]}</text>`).join('')}
+    h+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><rect x="${m.l-10}" y="0" width="${pw+20}" height="${H}" fill="transparent" class="hit"/>`;
+    svg.innerHTML=h;
+    const xh=svg.querySelector('.xh'),hit=svg.querySelector('.hit');
+    hit.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left;let i=n<=1?0:Math.round((px-m.l)/(pw/(n-1)));i=Math.max(0,Math.min(n-1,i));
+      xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('visibility','visible');
+      tip.innerHTML=`<b>${esc(cfg.labels[i])}</b>`+cfg.series.map(s=>`<div><span class="sw" style="background:${s.c}"></span> ${esc(s.name)}: <b>${cfg.fmt?cfg.fmt(s.values[i]):s.values[i]}</b></div>`).join('');
+      tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw,Math.max(0,x(i)+12-(x(i)+12+tw>W?tw+24:0)))+'px';tip.style.top='6px'};
+    hit.onpointerleave=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
+  };
+  const ro=new ResizeObserver(draw);ro.observe(el);OBS.push(ro);
+}
+function mountCharts(){
+  document.querySelectorAll('[data-chart]').forEach(el=>{el.innerHTML='<svg role="img"></svg><div class="tip"></div>';const kind=el.dataset.chart;
+    if(kind==='battery'){el.querySelector('svg').setAttribute('aria-label','Battery pack prices fell from 1,160 dollars per kWh in 2010 to 288 in 2016');lineChart(el,{labels:['2010','2011','2012','2013','2014','2015','2016'],series:[{name:'Pack price',c:'var(--s2)',values:[1160,899,707,650,577,373,288]}],min:0,max:1200,ticks:[0,400,800,1200],fmt:v=>'$'+v.toLocaleString('en-US')})}
+    if(kind==='kpi'){el.querySelector('svg').setAttribute('aria-label','Your five scores over the rounds');lineChart(el,{labels:S.hist.map(h=>h.lab),series:Object.keys(KN).map(k=>({name:SH[k],c:KC[k],values:S.hist.map(h=>h[k])})),min:0,max:100,ticks:[0,25,50,75,100]})}
+    if(kind==='cash'){el.querySelector('svg').setAttribute('aria-label','Cash left over the rounds');lineChart(el,{labels:S.hist.map(h=>h.lab),endOnly:1,series:[{name:'Cash left',c:'var(--s3)',values:S.hist.map(h=>h.cash)}],min:Math.min(0,...S.hist.map(h=>h.cash)),max:BUDGET,ticks:[0,20,40,60],fmt:v=>'₹'+v})}
+  });
+}
+
+/* ---------- small view helpers ---------- */
+const starsHTML=n=>`<span class="stars" aria-label="${n} of 3 stars">${'★'.repeat(n)}<span class="o">${'★'.repeat(3-n)}</span></span>`;
+const medal=(b,on)=>`<svg class="medal" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2 l6 12 M28 2 l-6 12" stroke="${on?'var(--uv2)':'var(--mute)'}" stroke-width="4"/><circle cx="20" cy="25" r="13" fill="${on?'var(--lime)':'var(--soft)'}" stroke="${on?'var(--uv)':'var(--line)'}" stroke-width="2"/><text x="20" y="30" font-size="13" font-weight="800" text-anchor="middle" fill="#16151c" font-family="Archivo">${b.n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}</text></svg>`;
+const badgeGrid=(all)=>`<div class="badges">${BADGES.map(b=>{const on=S&&S.badges[b.id];return (all||on)?`<div class="badge ${on?'':'off'}">${medal(b,on)}<span><b>${esc(b.n)}</b>${esc(b.d)}</span></div>`:''}).join('')}</div>`;
+function deltaChips(d){return `<span class="dl">${Object.entries(d).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'up':'dn'}">${k==='cash'?'Cash '+(v>0?'+':'−')+cr(Math.abs(v)):SH[k]+' '+(v>0?'+':'')+v}</span>`).join('')}</span>`}
 function fieldHTML(f){return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(o=>`<label class="opt"><input type="${f.type==='check'?'checkbox':'radio'}" name="${f.id}" value="${esc(o.v)}"><span><b>${esc(o.t)}</b>${o.d?`<span class="d">${esc(o.d)}</span>`:''}</span>${o.cost?`<span class="cost">${o.cost<0?'+'+cr(-o.cost):cr(o.cost)}</span>`:''}</label>`).join('')}</fieldset>`}
+const conceptCards=()=>`<div class="grid2">${CONCEPTS.map(c=>`<div class="card cc"><div class="kicker">${esc(c.s)}</div><h3>${esc(c.t)}</h3>${c.svg}<p>${esc(c.p)}</p><div class="use">Used in ${esc(c.use)}</div></div>`).join('')}</div>`;
 
-function intro(){
-  return `<div class="hero"><div><div class="kicker" style="color:#cfc8ee">A 25-minute, single-player case simulation</div><h1>Can a petrol giant learn to ride electric?</h1>
-  <p>It is July 2017. You are TVS Motor's new Head of Future Mobility. Over 12 months and 6 decision rounds you will scan the market, use design thinking to find a real customer problem, choose how to work with startups (build, partner, invest or acquire) and defend your choices to the board.</p>
-  <p>Random events change from game to game. Your choices shape what happens next.</p>
-  <div class="seed"><button class="go" id="start">Start the simulation</button><label for="seedin" style="color:#cfc8ee;font-size:14px">Scenario code</label><input id="seedin" inputmode="numeric" value="${Math.floor(1000+Math.random()*9000)}" aria-label="Scenario code"></div></div>
-  <svg viewBox="0 0 400 260" role="img" aria-label="An electric motorcycle crossing a 12-month road"><rect x="0" y="190" width="400" height="70" fill="#4a3a86"/><path d="M0 222h400" stroke="#c8f031" stroke-width="4" stroke-dasharray="18 14"/>
-  <g transform="translate(110 92)"><ellipse cx="90" cy="102" rx="110" ry="8" fill="#1b1340" opacity=".6"/><circle cx="30" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="152" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="30" cy="78" r="6" fill="#c8f031"/><circle cx="152" cy="78" r="6" fill="#c8f031"/>
-  <path d="M30 78 L70 40 L120 40 L152 78" fill="none" stroke="#e9e4fb" stroke-width="8" stroke-linejoin="round"/><path d="M62 30 h66 l-12 26 h-48z" fill="#5b45b0"/><rect x="74" y="34" width="34" height="16" rx="3" fill="#c8f031"/><path d="M84 36 l-6 8 h8 l-4 6" stroke="#2e1f5e" stroke-width="3" fill="none"/>
-  <path d="M120 40 l18 -22 h14" stroke="#e9e4fb" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M58 28 q-14 -18 -36 -16" stroke="#e9e4fb" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-  <g fill="#c8f031" opacity=".85"><rect x="20" y="120" width="40" height="4"/><rect x="40" y="136" width="56" height="4"/><rect x="10" y="152" width="70" height="4"/></g></svg></div>
-  <div class="grid2"><div class="card"><h3>Your scores</h3><p class="note" style="margin:0">${Object.values(KN).join(' · ')} · plus cash from a ${cr(BUDGET)} budget.</p></div>
-  <div class="card"><h3>How it works</h3><p class="note" style="margin:0">Each round: read the memo and exhibits, make decisions, then see the results and a random market event. A debrief at the end links every decision to the course concepts.</p></div>
-  <div class="card"><h3>Ground rule</h3><p class="note" style="margin:0">Never chase growth at the cost of survival. If board confidence drops below 20, you are replaced.</p></div></div>
-  <p class="note">Inspired by TVS Motor's 2017 investment in Ultraviolette Automotive. Budgets, scores, the other startups and the events are fictional, for teaching. The real story is revealed at the end.</p>`;
-}
+/* ---------- onboarding ---------- */
+const BIKE=`<svg viewBox="0 0 400 260" role="img" aria-label="An electric motorcycle on the road"><rect x="0" y="190" width="400" height="70" fill="#4a3a86"/><path d="M0 222h400" stroke="#c8f031" stroke-width="4" stroke-dasharray="18 14"/><g transform="translate(110 92)"><ellipse cx="90" cy="102" rx="110" ry="8" fill="#1b1340" opacity=".6"/><circle cx="30" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="152" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="30" cy="78" r="6" fill="#c8f031"/><circle cx="152" cy="78" r="6" fill="#c8f031"/><path d="M30 78 L70 40 L120 40 L152 78" fill="none" stroke="#e9e4fb" stroke-width="8" stroke-linejoin="round"/><path d="M62 30 h66 l-12 26 h-48z" fill="#5b45b0"/><rect x="74" y="34" width="34" height="16" rx="3" fill="#c8f031"/><path d="M84 36 l-6 8 h8 l-4 6" stroke="#2e1f5e" stroke-width="3" fill="none"/><path d="M120 40 l18 -22 h14" stroke="#e9e4fb" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M58 28 q-14 -18 -36 -16" stroke="#e9e4fb" stroke-width="6" fill="none" stroke-linecap="round"/></g><g fill="#c8f031" opacity=".85"><rect x="20" y="120" width="40" height="4"/><rect x="40" y="136" width="56" height="4"/><rect x="10" y="152" width="70" height="4"/></g></svg>`;
+const OB=['The case','Key concepts','How to play','Readiness check'];
+function obNav(){return `<nav class="obnav" aria-label="Before you play">${OB.map((t,i)=>`<button data-ob="${i}" aria-current="${view.ob===i}">${i+1}. ${t}</button>`).join('')}</nav>`}
+function obNext(label){return `<div class="bar"><span class="note">Step ${view.ob+1} of 4</span><button class="go" data-ob="${view.ob+1}">${label}</button></div>`}
+function caseView(){return `<div class="hero"><div><div class="kicker">Case · 25-minute single-player simulation</div><h1>Can a petrol giant learn to ride electric?</h1><p>July 2017. You are TVS Motor's new Head of Future Mobility. In 12 months and 6 decision rounds you must build TVS's electric-vehicle capability, working with (or without) a young startup called Ultraviolette Automotive.</p></div>${BIKE}</div>
+ <div class="card memo"><div class="memohead">Case brief · Read this before you start (about 4 minutes)</div>
+ <h3>The company</h3><p>TVS Motor is one of India's large two-wheeler makers, based in Hosur near Chennai. It is profitable and growing, with popular petrol scooters and motorcycles, strong factories, a deep supplier base and a dealer network across India (Exhibit A).</p>
+ <h3>The shift</h3><p>Electric two-wheelers are still rare, but the signals are getting louder. Battery prices have fallen by about three-quarters since 2010 (you will see this in Round 1). Government talks about an electric future. In 2016 a rival, Hero MotoCorp, took a stake in the EV startup Ather Energy. Nobody knows exactly when the market will tip, or what EV riders really want.</p>
+ <h3>The startup</h3><p>Ultraviolette Automotive is a Bengaluru startup set up at the end of 2016. Its founders are building a high-performance electric motorcycle and have prototypes in testing. They have strong engineering ideas but need money, manufacturing know-how and suppliers. Like most startups, they also worry that a big company could learn their secrets and build the product itself.</p>
+ <h3>Your role and mandate</h3><p>The board has given you an innovation budget of <b>${cr(BUDGET)}</b> (a teaching figure) for 12 months. You can build in-house, run an accelerator, partner, take a minority stake, or acquire. The Chairman's one rule: <i>never chase growth at the cost of survival.</i></p></div>
+ <div class="card"><h3>Exhibit A · TVS Motor at a glance, FY2016-17</h3><table class="stack"><thead><tr><th>Measure</th><th class="n">Value</th><th>Note</th></tr></thead><tbody>
+ <tr><td>Total revenue</td><td class="n">₹13,363 Cr</td><td>Up 9.6% on the year before</td></tr>
+ <tr><td>Net profit</td><td class="n">₹558 Cr</td><td>Profit after tax up 14.1%</td></tr>
+ <tr><td>Two-wheelers sold (incl. exports)</td><td class="n">28.58 lakh</td><td>Up 11.3% from 25.68 lakh</td></tr>
+ <tr><td>Two-wheeler capacity</td><td class="n">3.8 million / yr</td><td>Plants at Hosur, Mysore and Solan (2016)</td></tr></tbody></table>
+ <p class="src">Sources: <a href="https://www.tvsmotor.com/media/press-release/tvs-motor-companys-revenue-grows-by-96percent-and-profit-after-tax-pat-by-141percent-in-fy-2016-17">TVS Motor press release, Apr 2017</a>; <a href="https://www.business-standard.com/article/companies/tvs-motor-posts-rs-558-crore-net-profit-in-fy17-117042700679_1.html">Business Standard</a>; <a href="https://www.autocarpro.in/news-national/tvs-motor-company-earmarks-rs-400-crore-capacity-expansion-fy2016-17135">Autocar Professional</a>.</p>
+ <h3>Exhibit B · India's domestic two-wheeler market, FY2016-17</h3><p class="note">Total domestic sales: 1.76 crore units, up 6.89%. Market share of the two leaders:</p>
+ ${[['Hero MotoCorp',36.86],['Honda (HMSI)',26.86],['All others, incl. TVS',36.28]].map(([n,v])=>`<div class="spend" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em"><span>${n}</span><span class="tr"><i style="width:${v/40*100}%"></i></span><span class="n" style="text-align:right">${v}%</span></div>`).join('')}
+ <p class="src">Sources: SIAM data via <a href="https://www.autocarpro.in/analysis-sales/-wheeler-oems-fy2018-happy-note-24561">Autocar Professional</a> and <a href="https://www.autocarpro.in/analysis-sales/indiaexportswheelersapril2017-25066">Autocar Professional</a>. "All others" is the remainder.</p>
+ <h3>Exhibit C · Ultraviolette Automotive in 2017</h3><table class="stack"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Founded</td><td>End of 2016, Bengaluru</td></tr><tr><td>Product</td><td>High-performance electric motorcycle, prototypes in testing</td></tr><tr><td>Needs</td><td>Capital, manufacturing know-how, suppliers</td></tr><tr><td>Main asset</td><td>Battery-pack and motorcycle engineering know-how (mostly trade secrets)</td></tr></tbody></table>
+ <p class="src">Source: <a href="https://www.autocarpro.in/news-national/exclusive-tvs-motor-buys-stake-ev-start-27392">Autocar Professional, Dec 2017</a>. What happened next is revealed in the debrief.</p>${obNext('Next: key concepts')}</div>`}
+function howView(){return `<div class="card"><h2>How to play</h2><p>The game runs for 12 months in 6 stages. In each stage you read a memo and exhibits, make decisions, and then see a results report showing exactly how each choice moved your scores.</p>
+ <table class="stack"><thead><tr><th>Stage</th><th>Months</th><th>You decide</th><th>Concepts tested</th></tr></thead><tbody>${ROUNDS.map((r,i)=>`<tr><td><b>${i+1}. ${STAGES[i]}</b></td><td>${MONTHS[r.m[0]-1]}–${MONTHS[r.m[1]-1]}</td><td>${['Where to scan; what stance to take','Research methods; problem statement','How to get ideas; which route to take','Deal terms or set-up of your route','Learning mechanisms; how to test','Next funding step; your story to the board'][i]}</td><td>${r.tags.map(t=>t.split(' · ')[0]).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Your five scores</h3><table class="stack"><thead><tr><th>Score</th><th>What it means</th><th>Goes up when you…</th><th>Goes down when you…</th></tr></thead><tbody>
+ <tr><td><span class="sw" style="background:var(--s1)"></span> Customer insight</td><td>How well you understand EV riders</td><td>do field research, test with riders</td><td>skip customers, assume</td></tr>
+ <tr><td><span class="sw" style="background:var(--s2)"></span> Technology access</td><td>How much EV know-how reaches TVS</td><td>invest strategically, build learning links</td><td>stay passive, chase only returns</td></tr>
+ <tr><td><span class="sw" style="background:var(--s3)"></span> Innovation pipeline</td><td>How many good options you have</td><td>run hackathons, pilots, early tests</td><td>wait for perfect, stop projects</td></tr>
+ <tr><td><span class="sw" style="background:var(--s4)"></span> Startup trust</td><td>How safe startups feel with TVS</td><td>offer what they need, respect their IP</td><td>act like a shark: exclusivity, control</td></tr>
+ <tr><td><span class="sw" style="background:var(--s5)"></span> Board confidence</td><td>Whether the board backs you</td><td>protect the core, show evidence</td><td>overspend, bet big without evidence</td></tr></tbody></table>
+ <p class="note">Final score = 20% insight + 20% technology access + 15% pipeline + 20% trust + 25% board, plus up to 8 points for unspent cash. Overspending costs 12 points. If board confidence falls below 20, you are replaced.</p></div>
+ <div class="card"><h3>Stars, badges and hints</h3><p>Each stage earns <b>0–3 stars</b> based on how much your own decisions (not luck) improved your scores. Each stage also has a <b>coach's hint</b>: it helps, but caps that stage at 2 stars. Unlock up to 10 badges:</p>${badgeGrid(true)}${obNext('Next: readiness check')}</div>`}
+function readyView(){const ans=view.quiz;const done=QUIZ.every((q,i)=>ans[i]!=null);const right=QUIZ.filter((q,i)=>ans[i]===q.a).length;
+ return `<div class="card"><h2>Readiness check</h2><p>Three quick questions. Each right answer adds <b>+2 board confidence</b> at the start: the board trusts a prepared leader.</p>
+ ${QUIZ.map((q,i)=>`<div class="q"><fieldset><legend style="font-size:16px">${i+1}. ${esc(q.q)}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''} ${ans[i]!=null?'disabled':''}><span>${esc(o)}</span></label>`).join('')}</fieldset>${ans[i]!=null?`<div class="fb ${ans[i]===q.a?'up':'dn'}">${ans[i]===q.a?'Correct.':'Not quite.'} ${esc(q.why)}</div>`:''}</div>`).join('')}
+ <div class="bar"><div class="seed"><label for="seedin" class="note">Scenario code</label><input id="seedin" inputmode="numeric" value="${view.seed||(view.seed=Math.floor(1000+Math.random()*9000))}"><span class="note">${done?`Preparation bonus: +${right*2} board confidence`:'Answer all three to unlock your bonus'}</span></div><button class="go" id="start">Start the simulation</button></div>
+ <p class="note">The same scenario code and the same choices replay the same game.</p></div>`}
 
-function roundView(){
+/* ---------- game views ---------- */
+function stagesBar(){return STAGES.map((s,i)=>{let c='',st='';if(S){if(view.tab==='end'||i<S.r||(i===S.r&&view.tab==='res'))c='done';else if(i===S.r)c='now';if(S.stars[i]!=null&&c==='done')st=`<span class="st">${'★'.repeat(S.stars[i])}${'☆'.repeat(3-S.stars[i])}</span>`}
+  return `<div class="${c}"><b>${i+1}. ${s}</b><span class="m">${MONTHS[ROUNDS[i].m[0]-1]}–${MONTHS[ROUNDS[i].m[1]-1]}</span> ${st}</div>`}).join('')}
+function dashboard(){const prev=S.hist[S.hist.length-2]||S.hist[0],cur=S.hist[S.hist.length-1];
+ return `<div class="tiles"><div class="tile"><div class="lab"><span class="sw" style="background:var(--lime)"></span>Cash left</div><div class="big">${cr(S.cash)}</div><div class="ch note">of ${cr(BUDGET)} budget</div></div>${Object.keys(KN).map(k=>{const d=cur[k]-prev[k];return `<div class="tile"><div class="lab"><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</div><div class="big">${S.k[k]}</div><div class="ch ${d>0?'up':d<0?'dn':'note'}">${d?(d>0?'▲ ':'▼ ')+Math.abs(d)+' last stage':'no change yet'}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Your scores over time</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
+ <div class="grid2"><div class="card"><h3>Cash left</h3><div class="fig sm" data-chart="cash"></div></div><div class="card"><h3>Spending by stage</h3>${STAGES.map((s,i)=>`<div class="spend"><span>S${i+1}</span><span class="tr"><i style="width:${Math.min(100,(S.spend[i]||0)/50*100)}%"></i></span><span class="n" style="text-align:right">${S.spend[i]!=null?cr(S.spend[i]):'–'}</span></div>`).join('')}<p class="note">Bars are scaled to ₹50 Cr.</p></div></div>
+ <div class="card"><h3>Score table</h3><div class="scroll"><table><thead><tr><th>Score</th>${S.hist.map(h=>`<th class="n">${h.lab}</th>`).join('')}</tr></thead><tbody>${Object.keys(KN).map(k=>`<tr><td>${KN[k]}</td>${S.hist.map(h=>`<td class="n">${h[k]}</td>`).join('')}</tr>`).join('')}<tr><td>Cash (₹ Cr)</td>${S.hist.map(h=>`<td class="n">${h.cash}</td>`).join('')}</tr></tbody></table></div></div>`}
+function impactBars(d){const mx=25;return Object.keys(KN).map(k=>{const v=d[k],w=Math.min(50,Math.abs(v)/mx*50);return `<div class="hb"><span>${KN[k]}</span><span class="tr"><span class="mid"></span><i style="${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--pos)':'var(--neg)'}"></i></span><span class="n ${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v}</span></div>`}).join('')}
+function reportHTML(rp,i,live){const dec=sumK(rp.col.items),ev=sumK(rp.evItems),tot={};for(const k of [...Object.keys(KN),'cash'])tot[k]=Math.round((rp.after[k==='cash'?'cash':k]-rp.before[k])*10)/10;
+ const row=(l,o,c)=>`<tr${c?` class="${c}"`:''}><td>${l}</td>${Object.keys(KN).map(k=>`<td class="n ${o[k]>0?'up':o[k]<0?'dn':''}">${o[k]>0?'+':''}${o[k]||0}</td>`).join('')}<td class="n">${o.cash?(o.cash>0?'+':'−')+cr(Math.abs(o.cash)):'–'}</td></tr>`;
+ const ic=(t,d)=>Object.keys(d).every(k=>k==='cash')?'<span class="ic z">₹</span>':t>0?'<span class="ic g">✓</span>':t<0?'<span class="ic b">✗</span>':'<span class="ic z">•</span>';
+ return `${live&&rp.newB.length?rp.newB.map(b=>`<div class="toast pop">Badge unlocked: ${esc(b.n)}. ${esc(b.d)}.</div>`).join(''):''}
+ <div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">Stage ${i+1} results · ${esc(rp.title)}</h3><span>${starsHTML(S.stars[i])} <span class="note">${S.hint[i]?'(hint used)':''}</span></span></div>
+ <p class="note">Stars come from your own decisions: net score change ${rp.net>0?'+':''}${rp.net} (3 stars at +15, 2 at +6, 1 at 0 or more).</p>
+ <h3>Net impact this stage</h3>${impactBars(tot)}
+ <div class="ev" style="margin-top:16px"><b>Market event:</b> ${esc(rp.ev)}${rp.evItems.filter(x=>x.text).map(x=>`<br>${esc(x.text)} ${deltaChips(x.delta)}`).join('')}</div>
+ <h3>Impact breakdown</h3><div class="scroll"><table><thead><tr><th>Source</th>${Object.keys(KN).map(k=>`<th class="n">${SH[k]}</th>`).join('')}<th class="n">Cash</th></tr></thead><tbody>${row('Your decisions',dec)}${row('Market event',ev)}${row('Market ups and downs',{...rp.noise,cash:0})}${row('Total change',tot,'tot')}</tbody></table></div>
+ <h3>Coach's notes on your decisions</h3>${rp.col.items.filter(x=>x.text).map(x=>`<div class="item">${ic(x.tone,x.delta)}<div><p>${esc(x.text)}</p>${deltaChips(x.delta)} ${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}</div></div>`).join('')}
+ ${live?`${S.ended==='fired'?`<div class="ev" style="margin-top:16px"><b>The board has replaced you.</b> Board confidence fell below 20.</div>`:''}<div class="bar"><span class="note">Projected final score now: ${score()}</span><button class="go" id="adv">${S.ended||S.r===ROUNDS.length-1?'See the final debrief':`Continue to stage ${S.r+2}: ${STAGES[S.r+1]}`}</button></div>`:''}</div>`}
+function gameView(){
   const rd=R(),st=curStep();
-  const head=`<div class="kicker">Round ${S.r+1} of 6 · Months ${rd.m[0]}–${rd.m[1]} (${MONTHS[rd.m[0]-1]} – ${MONTHS[rd.m[1]-1]})</div><h2>${rd.title}</h2><div class="chips">${rd.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
-  if(view.tab==='res')return head+resultsView();
-  const tabs=`<div class="tabs" role="tablist">${[['brief','Briefing memo'],['ex','Exhibits'],['dec','Decisions']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${view.tab===k}">${l}</button>`).join('')}</div>`;
-  let body='';
-  if(view.tab==='brief')body=`<div class="card memo"><div class="memohead">To: Head of Future Mobility · From: Office of the CEO · Re: ${rd.title}</div>${rd.memo()}<div class="bar"><span class="note">Read the exhibits, then decide.</span><button class="go" data-tab="dec">Go to decisions</button></div></div>`;
-  if(view.tab==='ex')body=`<div class="card">${rd.ex()}<div class="bar"><span></span><button class="go" data-tab="dec">Go to decisions</button></div></div>`;
-  if(view.tab==='dec'){const fields=st.fields();body=`<form class="card" id="form">${st.intro?st.intro():''}${fields.map(fieldHTML).join('')}<div class="bar"><span class="note" id="spend">This step: ₹0 Cr · Cash after: ${cr(S.cash)}</span>${view.err?`<span class="err">${esc(view.err)}</span>`:''}<button class="go" type="submit">Submit decisions</button></div></form>`}
-  return head+tabs+body;
+  const head=`<div class="kicker">Stage ${S.r+1} of 6 · Months ${rd.m[0]}–${rd.m[1]} (${MONTHS[rd.m[0]-1]} – ${MONTHS[rd.m[1]-1]})</div><h2>${rd.title}</h2><div class="chips">${rd.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  if(view.tab==='res')return head+reportHTML(S.reports[S.r],S.r,true);
+  const tabs=`<div class="tabs" role="tablist">${[['dash','Dashboard'],['memo','Case memo'],['ex','Exhibits'],['dec','Decisions'],['rep','Reports'],['con','Concepts']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${view.tab===k}">${l}${k==='dec'?'<span class="dot"></span>':''}</button>`).join('')}</div>`;
+  let b='';
+  if(view.tab==='dash')b=dashboard();
+  if(view.tab==='memo')b=`<div class="card memo"><div class="memohead">To: Head of Future Mobility · From: Office of the CEO · Re: ${rd.title}</div>${rd.memo()}<div class="bar"><span class="note">Check the exhibits, then decide.</span><button class="go" data-tab="ex">Read the exhibits</button></div></div>`;
+  if(view.tab==='ex')b=`<div class="card">${rd.ex()}<div class="bar"><span></span><button class="go" data-tab="dec">Go to decisions</button></div></div>`;
+  if(view.tab==='dec'){const fields=st.fields();b=`<form class="card" id="form">${st.intro?st.intro():''}${fields.map(fieldHTML).join('')}
+   <details ${S.hint[S.r]?'open':''}><summary id="hintbtn">${S.hint[S.r]?"Coach's hint":"Ask the coach for a hint (caps this stage at 2 stars)"}</summary>${S.hint[S.r]?`<p class="note">${esc(HINTS[S.r])}</p>`:''}</details>
+   <div class="bar"><span class="note" id="spend"></span>${view.err?`<span class="err">${esc(view.err)}</span>`:''}<button class="go" type="submit">Submit decisions</button></div></form>`}
+  if(view.tab==='rep')b=S.reports.length?S.reports.map((rp,i)=>`<details class="card" ${i===S.reports.length-1?'open':''}><summary>Stage ${i+1}: ${esc(rp.title)} ${starsHTML(S.stars[i])}</summary>${reportHTML(rp,i,false)}</details>`).join(''):'<div class="card"><p class="note">Your stage reports will appear here after you submit your first decisions.</p></div>';
+  if(view.tab==='con')b=conceptCards();
+  return head+tabs+b;
 }
-
-function itemsHTML(items){return items.filter(i=>i.text).map(i=>`<div class="item"><p>${esc(i.text)}</p>${deltaChips(i.delta)} ${i.tag?`<span class="chip">${esc(i.tag)}</span>`:''}</div>`).join('')}
-function resultsView(){
-  const b=S.res.before,last=S.r===ROUNDS.length-1||S.ended;
-  return `<div class="card"><h3>Results report · ${MONTHS[R().m[1]-1]}</h3><div class="ev"><b>Market event:</b> ${esc(S.res.ev)}${S.res.evItems.filter(i=>i.text).map(i=>`<br>${esc(i.text)} ${deltaChips(i.delta)}`).join('')}</div>
-  ${itemsHTML(S.res.col.items)}
-  <table style="margin-top:16px"><tr><th>Score</th><th class="n">Before</th><th class="n">After</th></tr>${Object.keys(KN).map(k=>`<tr><td>${KN[k]}</td><td class="n">${b[k]}</td><td class="n ${S.k[k]>b[k]?'up':S.k[k]<b[k]?'dn':''}">${S.k[k]}</td></tr>`).join('')}<tr><td>Cash</td><td class="n">${cr(b.cash)}</td><td class="n">${cr(S.cash)}</td></tr></table>
-  <p class="note">Scores also move a little each round with normal market ups and downs.</p>
-  ${S.ended==='fired'?`<div class="ev"><b>The board has replaced you.</b> Board confidence fell below 20.</div>`:''}
-  <div class="bar"><span></span><button class="go" id="adv">${last?'See the final debrief':`Continue to months ${ROUNDS[S.r+1].m[0]}–${ROUNDS[S.r+1].m[1]}`}</button></div></div>`;
-}
-
 function endView(){
-  const s=score(),[g,gl]=grade(s);
+  const s=score(),[g,gl]=grade(s),tot=S.stars.reduce((a,b)=>a+b,0);
   const good=S.lessons.filter(l=>l.tone>0),bad=S.lessons.filter(l=>l.tone<0);
   const byTag=arr=>{const m={};arr.forEach(l=>{(m[l.tag]=m[l.tag]||[]).push(l)});return Object.entries(m)};
-  const logTxt=`Full Throttle simulation · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]} · Score ${s} (${g})\n\n`+S.log.map(l=>`Round ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
-  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker" style="color:#cfc8ee">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>Your route: ${esc(ROUTE_NAMES[S.f.route])}. Your problem focus: ${esc({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'never clearly defined'}[S.f.need]||'not reached')}.</p></div></div>
+  const logTxt=`Full Throttle simulation · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/10\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
+  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of 10 badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'never clearly defined'}[S.f.need]||'not reached')}</p></div></div>
+  <div class="card"><h3>Your year in one chart</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
+  <div class="card"><h3>Stage by stage</h3><table class="stack"><thead><tr><th>Stage</th><th>Stars</th><th class="n">Net from decisions</th><th class="n">Spend</th></tr></thead><tbody>${S.reports.map((rp,i)=>`<tr><td>${i+1}. ${STAGES[i]}</td><td>${starsHTML(S.stars[i])}</td><td class="n">${rp.net>0?'+':''}${rp.net}</td><td class="n">${cr(S.spend[i]||0)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3>Badges</h3>${badgeGrid(true)}</div>
   <div class="grid2"><div class="card"><h3>What worked</h3>${byTag(good).slice(0,6).map(([t,l])=>`<p><span class="chip">${esc(t)}</span><br>${esc(l[0].text)}</p>`).join('')||'<p class="note">Little went right this time.</p>'}</div>
   <div class="card"><h3>What hurt</h3>${byTag(bad).slice(0,6).map(([t,l])=>`<p><span class="chip">${esc(t)}</span><br>${esc(l[0].text)}</p>`).join('')||'<p class="note">Nothing major went wrong.</p>'}</div></div>
-  <div class="card" style="margin-bottom:16px"><h3>The big ideas behind the game</h3><table class="stack"><tr><th>Idea</th><th>In one line</th></tr>
-  <tr><td>Sharks dilemma (Katila et al., 2008)</td><td>Startups need corporate resources, especially manufacturing, but fear being copied. They protect themselves with secrecy, timing and VC co-investors, and say no to shark-like terms.</td></tr>
-  <tr><td>CVC and value (Dushnitsky & Lenox, 2006)</td><td>Corporate venturing creates value when the goal is strategic and the firm builds mechanisms (observer seats, liaisons) to absorb the learning. Purely financial CVC rarely does.</td></tr>
-  <tr><td>Complementary assets (Teece, 1986)</td><td>TVS's factories, suppliers and dealers are what the startup cannot quickly build, and they are TVS's bargaining chip.</td></tr>
-  <tr><td>Relational rents (Dyer & Singh, 1998)</td><td>Trust, knowledge-sharing routines and fair governance create value neither side gets alone.</td></tr>
-  <tr><td>Design thinking (course sessions)</td><td>Start from the customer's pain, define the problem with evidence, test early and often.</td></tr>
-  <tr><td>Survival before growth (course sessions)</td><td>Bold innovation only works if the core business and the board stay with you.</td></tr></table></div>
-  <div class="card" style="margin-bottom:16px"><h3>What actually happened</h3><ul class="log">
-  <li>Dec 2017: TVS bought a 14.78% stake in Ultraviolette, a Bengaluru startup set up at the end of 2016, for a little over ₹5 Cr. <a href="https://www.autocarpro.in/news-national/exclusive-tvs-motor-buys-stake-ev-start-27392">Autocar Professional</a></li>
+  <div class="card"><h3>What actually happened</h3><ul class="log">
+  <li>Dec 2017: TVS bought a 14.78% stake in Ultraviolette for a little over ₹5 Cr. <a href="https://www.autocarpro.in/news-national/exclusive-tvs-motor-buys-stake-ev-start-27392">Autocar Professional</a></li>
   <li>Aug 2018: TVS invested ₹6 Cr more in the Series A round, taking its holding to 25.76%. <a href="https://inc42.com/buzz/ev-startup-uapl-raises-series-a-funding-from-tvs-motor-company">Inc42</a></li>
   <li>Sep 2020: TVS put in another ₹30 Cr in the Series B round, raising its stake to 29.48%. <a href="https://dealstreetasia.com/?p=205094">DealStreetAsia</a></li>
   <li>Dec 2021: TVS led the Series C round, with Zoho joining, to fund production of the F77. <a href="https://www.autocarpro.in/news-national/ultraviolette-raises-fresh-funds-from-tvs-ahead-of-f77-emotorcycle-launch-80668">Autocar Professional</a></li>
   <li>Nov 2022: Ultraviolette launched the F77, described as India's first high-performance electric motorcycle. <a href="https://yourstory.com/2022/11/ev-company-ultraviolette-launches-new-electric-motorcycle">YourStory</a></li></ul>
   <p class="note">In short: TVS stayed a strategic minority investor and kept following on, round after round, instead of buying the startup outright.</p></div>
-  <div class="card" style="margin-bottom:16px"><h3>Discussion questions</h3><ol class="log"><li>Why might the founders have accepted TVS as an early investor, despite the risk of being copied?</li><li>What did TVS bring that the startup could not quickly build or buy?</li><li>Would buying Ultraviolette outright in 2017 have been better for TVS? Why or why not?</li><li>Which of your decisions would change if the problem were commuters, not performance riders?</li></ol></div>
+  <div class="card"><h3>Discussion questions</h3><ol class="log"><li>Why might the founders have accepted TVS as an early investor, despite the risk of being copied?</li><li>What did TVS bring that the startup could not quickly build or buy?</li><li>Would buying Ultraviolette outright in 2017 have been better for TVS? Why or why not?</li><li>Which of your decisions would change if the problem were commuters, not performance riders?</li></ol></div>
   <div class="card"><h3>Your decision log</h3><p class="note">Copy this into your submission or your viva notes.</p><textarea id="logtxt" readonly>${esc(logTxt)}</textarea><div class="bar"><button class="ghost" id="copy">Copy log</button><button class="go" id="again">Play a new scenario</button></div></div>`;
 }
-
 function side(){
-  if(!S)return `<div class="card"><h3>How scoring works</h3><p class="note">Final score = customer insight, technology access, pipeline, startup trust and board confidence, plus a small bonus for unspent cash. Overspending or losing the board caps your grade.</p></div>`;
-  const b=S.res?S.res.before:null;
-  const row=(k,label,val,pct,cls='')=>{const d=b?Math.round(((k==='cash'?S.cash:S.k[k])-b[k])*10)/10:0;return `<div class="k ${cls}"><div class="l"><span>${label}</span><span class="v">${val}${d?` <span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</span>`:''}</span></div><div class="t"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div></div>`};
-  return `<div class="card"><h3>Company dashboard</h3>${row('cash','Cash left',cr(S.cash),S.cash/BUDGET*100,'cash')}${Object.keys(KN).map(k=>row(k,KN[k],S.k[k],S.k[k])).join('')}<p class="note">Scenario code ${S.seed}${S.f.route?` · Route: ${esc(ROUTE_NAMES[S.f.route])}`:''}</p></div>
-  ${S.log.length?`<div class="card" style="margin-top:16px"><h3>Decision log</h3><ul class="log" style="padding-left:18px;margin:0">${S.log.slice(-4).map(l=>`<li>R${l.r}: ${esc(l.label[0].slice(0,110))}${l.label[0].length>110?'…':''}</li>`).join('')}</ul></div>`:''}`;
+  if(!S)return `<div class="card"><h3>Before you play</h3><p class="note">Read the case, skim the concepts, then take the readiness check. It takes about 6 minutes and gives you a head start.</p><ol class="log" style="padding-left:18px">${OB.map((t,i)=>`<li ${view.ob===i?'style="font-weight:600"':''}>${t}</li>`).join('')}</ol></div>`;
+  const b=S.res?S.res.before:null,tot=S.stars.reduce((a,c)=>a+c,0);
+  const row=(k,label,val,pct,cls='')=>{const d=b?Math.round(((k==='cash'?S.cash:S.k[k])-b[k])*10)/10:0;return `<div class="k ${cls}"><div class="l"><span>${label}</span><span class="v">${val}${d?` <span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</span>`:''}</span></div><div class="t"><i style="width:${Math.max(0,Math.min(100,pct))}%;${k!=='cash'?`background:${KC[k]}`:''}"></i></div></div>`};
+  return `<div class="card"><h3>Scoreboard</h3><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>${starsHTML(Math.min(3,Math.round(tot/Math.max(1,S.stars.length))))} <span class="note">${tot}/18 stars</span></span><span class="note">Score ${score()}</span></div>
+  ${row('cash','Cash left',cr(S.cash),S.cash/BUDGET*100,'cash')}${Object.keys(KN).map(k=>row(k,KN[k],S.k[k],S.k[k])).join('')}
+  <p class="note" style="margin:0">Scenario ${S.seed}${S.f.route?` · ${esc(ROUTE_NAMES[S.f.route])}`:''}</p></div>
+  <div class="card"><h3>Badges ${Object.keys(S.badges).length}/10</h3>${Object.keys(S.badges).length?badgeGrid(false):'<p class="note">None yet. Good decisions unlock them.</p>'}</div>`;
 }
-
-function timeline(){const cur=S?(view.tab==='end'?13:ROUNDS[S.r].m):null;return MONTHS.map((m,i)=>{let c='';if(S){if(view.tab==='end'||i+1<cur[0])c='done';else if(i+1<=cur[1])c=view.tab==='res'?'done':'now'}return `<div class="${c}">${m.replace(/ (\d\d)$/,'<span class="y"> $1</span>')}</div>`}).join('')}
-
 function draw(){
-  document.getElementById('tl').innerHTML=timeline();
-  const main=document.getElementById('main');
-  main.innerHTML=!S?intro():view.tab==='end'?endView():roundView();
-  document.getElementById('side').innerHTML=side();
-  bind();
+  OBS.forEach(o=>o.disconnect());OBS=[];
+  document.getElementById('stages').innerHTML=stagesBar();
+  document.getElementById('wrap').className='wrap'+(S&&view.tab==='end'?' full':'');
+  document.getElementById('main').innerHTML=!S?obNav()+[caseView,()=>conceptCards()+`<div class="card">${obNext('Next: how to play')}</div>`,howView,readyView][view.ob]():view.tab==='end'?endView():gameView();
+  document.getElementById('side').innerHTML=S&&view.tab==='end'?'':side();
+  mountCharts();bind();
 }
 function bind(){
   const q=s=>document.getElementById(s);
-  if(q('start'))q('start').onclick=()=>{const v=parseInt(q('seedin').value,10)||1234;newGame(v);S.start={...S.k};draw()};
+  document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>{view.ob=+b.dataset.ob;draw();window.scrollTo({top:0})});
+  document.querySelectorAll('input[name^="q"]').forEach(i=>i.onchange=()=>{view.seed=q('seedin')?.value||view.seed;view.quiz[+i.name.slice(1)]=+i.value;draw()});
+  if(q('start'))q('start').onclick=()=>{const right=QUIZ.filter((x,i)=>view.quiz[i]===x.a).length;newGame(parseInt(q('seedin').value,10)||1234,right*2);draw();window.scrollTo({top:0})};
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=e=>{e.preventDefault();view.tab=b.dataset.tab;view.err='';draw()});
   const form=q('form');
   if(form){form.onsubmit=e=>{e.preventDefault();submit()};
-    const upd=()=>{const f=curStep().fields(),c=cost(readForm(f),f);q('spend').textContent=`This step: ${cr(c)} · Cash after: ${cr(S.cash-c)}`};
-    form.addEventListener('change',upd);upd()}
+    const upd=()=>{const f=curStep().fields(),c=cost(readForm(f),f);q('spend').textContent=`This step costs ${cr(c)} · Cash after: ${cr(S.cash-c)}`};
+    form.addEventListener('change',upd);upd();
+    const hb=q('hintbtn');if(hb&&!S.hint[S.r])hb.onclick=e=>{e.preventDefault();const keep=readForm(curStep().fields());S.hint[S.r]=1;draw();
+      for(const k in keep){const v=keep[k];(Array.isArray(v)?v:[v]).forEach(x=>{const el=document.querySelector(`#form input[name="${k}"][value="${CSS.escape(String(x))}"]`);if(el)el.checked=true})}form.dispatchEvent(new Event('change'))}}
   if(q('adv'))q('adv').onclick=advance;
-  if(q('again'))q('again').onclick=()=>{S=null;draw();window.scrollTo({top:0})};
-  if(q('copy'))q('copy').onclick=()=>{const t=q('logtxt');try{navigator.clipboard.writeText(t.value).then(()=>q('copy').textContent='Copied',()=>{t.select()})}catch(e){t.select()}};
+  if(q('again'))q('again').onclick=()=>{S=null;view={ob:0,tab:'memo',err:'',quiz:{}};draw();window.scrollTo({top:0})};
+  if(q('copy'))q('copy').onclick=()=>{const t=q('logtxt');try{navigator.clipboard.writeText(t.value).then(()=>q('copy').textContent='Copied',()=>t.select())}catch(e){t.select()}};
 }
-S=null;draw();
-window.__sim={get S(){return S},submit,advance,ROUNDS};
+draw();
+window.__sim={get S(){return S},ROUNDS};
 }
 </script>
 </body>
