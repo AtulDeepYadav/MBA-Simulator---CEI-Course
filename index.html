@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Full Throttle Simulation</title>
+<title>MBA Simulator · CEI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("ft-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.ft=localStorage.getItem("mbasim-theme")||"light"}catch(e){document.documentElement.dataset.ft="light"}</script>
 <style>
 /* VOICE: a professional strategy simulation console: restrained, precise, data-first.
    IDEA: an executive case pack and management dashboard, like a business-school sim.
@@ -15,10 +15,15 @@
    LAYOUT: stage tracker across the top, tabbed console left, scoreboard rail right; stacks on phones. */
 :root{color-scheme:light;--bg:#ffffff;--bg2:#f5f7fa;--ink:#101828;--mute:#5b6475;--line:#e3e7ee;--card:#ffffff;--soft:#eef3fb;
 --head:#0b1c33;--uv:#0b1c33;--uv2:#1f5fd6;--acc:#1f5fd6;--lime:#159a8c;--gold:#c99700;--pos:#0a7d5a;--neg:#c0262d;
---s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grid:#edf0f4;--shadow:0 1px 2px rgb(16 24 40/.06)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b111c;--bg2:#0f1726;--ink:#e6eaf2;--mute:#97a0b3;--line:#233047;--card:#111a29;--soft:#18243a;
---head:#08111f;--uv:#08111f;--uv2:#5b9bff;--acc:#5b9bff;--lime:#33c2b1;--gold:#e0b43a;--pos:#3ccf9a;--neg:#ff6b72;
---s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--grid:#1d2839;--shadow:none}
+--hacc:#5b9bff;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grid:#edf0f4;--shadow:0 1px 2px rgb(16 24 40/.06)}
+:root[data-ft=dark]{color-scheme:dark;--bg:#030303;--bg2:#0e0e0e;--ink:#f2f2f2;--mute:#9b9b9b;--line:#262626;--card:#0a0a0a;--soft:#0c1f10;
+--head:#000;--uv:#000;--uv2:#39ff6a;--acc:#39ff6a;--hacc:#39ff6a;--lime:#ff8a1f;--gold:#ff8a1f;--pos:#39ff6a;--neg:#ff4d4d;
+--s1:#39ff6a;--s2:#ff8a1f;--s3:#22d3ee;--s4:#ffe14d;--s5:#ff4fd8;--grid:#1c1c1c;--shadow:none}
+:root[data-ft=dark] .go,:root[data-ft=dark] .ic.g{color:#000}
+:root[data-ft=dark] .top{border-bottom:1px solid #39ff6a44}
+:root[data-ft=dark] .hero{border:1px solid #262626;background:#000}
+:root[data-ft=dark] .hero .kicker,:root[data-ft=dark] .hstats span{color:#ff8a1f}
+:root[data-ft=dark] .brand span{color:#39ff6a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:inherit;line-height:1.15;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.01em}
@@ -33,7 +38,7 @@ button,input{font:inherit}a{color:var(--acc)}
 .stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;max-width:1240px;margin:12px auto 0}
 .stages div{border-bottom:3px solid transparent;padding:8px 6px 9px;font-size:12.5px;color:#9fb0c8;line-height:1.3}
 .stages b{display:block;font-weight:600;color:#d5deea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stages .done b{color:#fff}.stages .done{border-color:rgb(255 255 255/.35)}.stages .now{border-color:#5b9bff}.stages .now b{color:#fff}
+.stages .done b{color:#fff}.stages .done{border-color:rgb(255 255 255/.35)}.stages .now{border-color:var(--hacc)}.stages .now b{color:#fff}
 .stages .st{color:var(--gold);letter-spacing:1px}
 @media(max-width:700px){.stages div{font-size:11px}.stages .m{display:none}.brand span,.top small{display:none}}
 .wrap{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;position:relative;z-index:1}
@@ -132,12 +137,18 @@ details summary{cursor:pointer;font-weight:600;padding:8px 0}
 .spend .tr{height:12px;background:var(--bg2);border-radius:3px}.spend i{display:block;height:100%;background:var(--acc);border-radius:3px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-ft=dark] .seg button[aria-pressed=true]{color:#000}
+.pair{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.pair>span:nth-child(2){display:grid;gap:3px}.pair i{display:block;height:9px;border-radius:2px}.pair .b0{background:var(--mute);opacity:.55}.pair .b1{background:var(--acc)}.pair .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:10px 0 8px}.prog i{height:9px;border-radius:2px;background:var(--bg2);border:1px solid var(--line)}
+.prog i.d{background:var(--acc);border-color:var(--acc)}.prog i.c{background:linear-gradient(90deg,var(--acc) 50%,var(--bg2) 50%);border-color:var(--acc)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top">
-  <div class="row"><div class="brand">Full Throttle <span>Strategic Innovation Simulation</span></div><div class="row" style="margin:0;gap:14px"><small id="where">TVS Motor × Ultraviolette · 2017–18</small><button class="tt" id="tt" type="button"></button></div></div>
+  <div class="row"><div class="brand">MBA Simulator <span>Corporate Entrepreneurship &amp; Innovation</span></div><div class="row" style="margin:0;gap:14px"><button class="tt" id="tt" type="button"></button></div></div>
   <div class="stages" id="stages"></div>
 </header>
 <main class="wrap" id="wrap">
@@ -152,7 +163,7 @@ const KN={CI:'Customer insight',TA:'Technology access & learning',PL:'Innovation
 const SH={CI:'Insight',TA:'Tech access',PL:'Pipeline',ST:'Trust',BC:'Board'};
 const KC={CI:'var(--s1)',TA:'var(--s2)',PL:'var(--s3)',ST:'var(--s4)',BC:'var(--s5)'};
 const T={vuca:'VUCA & weak signals · Sessions 1–3',pro:'Proactive vs reactive innovation · Session 6',dt:'Design thinking · Sessions 5–6, 9',lev:'Volume, variety, average · Session 10',modes:'Four modes of innovation · Session 10',pnp:'Accelerators / Plug and Play · Session 13',cvc:'Strategic vs financial CVC · Dushnitsky & Lenox (2006)',shark:'Sharks dilemma · Katila et al. (2008)',teece:'Complementary assets · Teece (1986)',rel:'Relational rents · Dyer & Singh (1998)',surv:'Survival before growth · Sessions 1, 8, 3M case',struct:'Separate structure & culture · ABC & IBM cases',acq:'Why not just acquire? · Sessions 1, 17',test:'Early, repeated market tests · Session 14',hack:'Hackathons as low-cost experiments · Session 18'};
-const BUDGET=60;
+const BUDGET=60;const GAIN=.85;/* difficulty: every gain is scaled to 85% */
 const STAGES=['Sense the shift','Empathise & define','Ideate & choose','Structure the deal','Test & learn','Board review'];
 let S=null,view={ob:0,tab:'memo',err:'',quiz:{}},OBS=[];
 
@@ -162,14 +173,14 @@ const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const cr=v=>'₹'+(Math.round(v*10)/10)+' Cr';
 
 function newGame(seed,bonus){
-  S={seed,rng:mulberry(seed),r:0,step:0,cash:BUDGET,k:{CI:30,TA:20,PL:25,ST:50,BC:60+bonus},f:{},ins:[],log:[],lessons:[],hist:[],ended:null,res:null,start:null,stars:[],hint:[],spend:[],badges:{},reports:[],bonus};
-  S.start={...S.k};S.hist.push({lab:'Start',...S.k,cash:S.cash});
+  S={seed,rng:mulberry(seed),r:0,step:0,cash:BUDGET,k:{CI:30,TA:20,PL:25,ST:50,BC:56+bonus},f:{},ins:[],log:[],lessons:[],hist:[],ended:null,res:null,start:null,stars:[],hint:[],spend:[],badges:{},reports:[],bonus};
+  S.start={...S.k};S.hist.push({lab:'Start',...S.k,cash:S.cash,sc:score()});
   view={ob:0,tab:'memo',err:'',quiz:view.quiz};
 }
 function Collector(){
   const items=[];
   return {items,d(delta,text,tag){
-    for(const key in delta){ if(key==='cash')S.cash=Math.round((S.cash+delta[key])*10)/10; else S.k[key]=clamp(S.k[key]+delta[key]); }
+    for(const key in delta){ if(key!=='cash'&&delta[key]>0)delta[key]=Math.max(1,Math.round(delta[key]*GAIN)); if(key==='cash')S.cash=Math.round((S.cash+delta[key])*10)/10; else S.k[key]=clamp(S.k[key]+delta[key]); }
     const tone=Object.entries(delta).reduce((a,[k2,v])=>a+v,0);
     items.push({text,tag,delta,tone}); if(tag)S.lessons.push({r:S.r+1,text,tag,tone});
   }};
@@ -250,7 +261,7 @@ const ROUNDS=[
       const i=S.ins,ps=a.ps;S.f.ps=ps;
       if(ps==='cheap'){S.f.need='none';R.d({CI:-6},'This starts from a competitor, not from a customer need.',T.dt)}
       if(ps==='tech'){S.f.need='none';R.d({CI:-8,TA:2},'Technology push: a solution looking for a problem.',T.dt)}
-      if(ps==='thrill'){ if(i.includes('thrill')){S.f.need='performance';R.d({CI:14,PL:4},'Customer-centred and backed by your field evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Sounds good, but none of your research supports it. That is an assumption.',T.dt)} }
+      if(ps==='thrill'){ if(i.includes('thrill')){S.f.need='performance';R.d({CI:12,PL:4},'Customer-centred and backed by your field evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Sounds good, but none of your research supports it. That is an assumption.',T.dt)} }
       if(ps==='commute'){ if(i.includes('price')&&(i.includes('charging')||i.includes('range'))){S.f.need='commuter';R.d({CI:12,PL:4},'Customer-centred and backed by your evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Your research does not support this framing yet.',T.dt)} }
     }}],
   events:[
@@ -285,7 +296,7 @@ const ROUNDS=[
       ({internal:()=>R.d({PL:2},'Internal brainstorm: low volume and low variety.',T.lev),
         hack:()=>R.d({PL:9,BC:2},'Hackathon: more ideas, more variety, at low cost. It also shows the CEO why outside ideas matter.',T.hack),
         ai:()=>R.d({PL:6,CI:-2},'AI lifts volume and the average, but the ideas look alike: variety drops.',T.lev),
-        mix:()=>R.d({PL:12},'Best of both: humans explore early, AI screens later.',T.lev)})[a.idea]();
+        mix:()=>R.d({PL:10},'Best of both: humans explore early, AI screens later.',T.lev)})[a.idea]();
       const r=a.route;S.f.route=r;
       let fit={performance:{cvc:2,acquire:1,accel:1,partner:0,inhouse:-1},commuter:{inhouse:2,accel:2,partner:1,cvc:-1,acquire:-2},none:{accel:1,inhouse:0,partner:0,cvc:-1,acquire:-2}}[S.f.need][r];S.f.fit=fit;
       ({inhouse:()=>R.d({TA:5,BC:3},'In-house gives control, but EV know-how must be built from scratch.',T.modes),
@@ -317,7 +328,7 @@ const ROUNDS=[
      {id:'comm',type:'radio',label:'Commercial agreement',options:[{v:'none',t:'None'},{v:'mfg',t:'Manufacturing & supplier support',cost:1},{v:'dist',t:'Sales through TVS dealers',cost:1}]},
      {id:'obj',type:'radio',label:'What is TVS\'s objective for this investment?',options:[{v:'str',t:'Strategic: a window on new technology'},{v:'fin',t:'Financial: a good return on investment'}]}],
     apply:(a,R)=>{
-      let p=.7; if(a.comm==='mfg')p+=.15; if(a.excl==='yes')p-=.25; if(a.info==='full')p-=.25; if(+a.stake===40)p-=.2; if(+a.stake===26)p-=.05; if(a.board==='seat')p-=.1; if(S.f.rival)p-=.1; if(S.k.ST>60)p+=.05;
+      let p=.62; if(a.comm==='mfg')p+=.15; if(a.excl==='yes')p-=.25; if(a.info==='full')p-=.25; if(+a.stake===40)p-=.2; if(+a.stake===26)p-=.05; if(a.board==='seat')p-=.1; if(S.f.rival)p-=.1; if(S.k.ST>60)p+=.05;
       p=Math.max(.05,Math.min(.95,p)); const roll=S.rng();
       S.f.p=Math.round(p*100);
       if(roll<p){R.d({},`The founders accept your term sheet (chance of acceptance was about ${S.f.p}%).`,T.shark);cvcTerms(a,R)}
@@ -447,7 +458,7 @@ const INS={thrill:'Young performance riders see today\'s EVs as slow “grandpa 
 
 function cvcTerms(t,R){
   S.f.terms=t;S.f.obj=t.obj;
-  R.d({TA:t.obj==='str'?10:-6,BC:t.obj==='fin'?2:0},t.obj==='str'?'A strategic objective: you invest to learn, not just to earn.':'A financial objective: you focus on returns, so little learning reaches TVS.',T.cvc);
+  R.d({TA:t.obj==='str'?8:-6,BC:t.obj==='fin'?2:0},t.obj==='str'?'A strategic objective: you invest to learn, not just to earn.':'A financial objective: you focus on returns, so little learning reaches TVS.',T.cvc);
   if(t.board==='obs')R.d({TA:5},'An observer seat gives you a view inside without threatening the founders.',T.cvc);
   if(t.board==='seat')R.d({TA:5,ST:-8},'A full board seat gives you insight, but founders feel watched.',T.shark);
   if(t.info==='full')R.d({TA:8,ST:-12},'Full technical access: you see more today, but the founders feel exposed.',T.shark);
@@ -523,9 +534,9 @@ function submit(){
   const noise={};for(const k in S.k){const b=S.k[k],d=Math.round((S.rng()-.5)*4);S.k[k]=clamp(b+d);noise[k]=S.k[k]-b}res.noise=noise;
   if(S.cash<0&&!S.f.over){S.f.over=1;col.d({BC:-20},'You overspent the budget. The CFO freezes all new spending.',T.surv)}
   if(S.k.BC<20)S.ended='fired';
-  const n=netK(sumK(col.items));let st2=n>=15?3:n>=6?2:n>=0?1:0;if(S.hint[S.r])st2=Math.min(st2,2);S.stars[S.r]=st2;res.net=n;
+  const n=netK(sumK(col.items));let st2=n>=18?3:n>=8?2:n>=1?1:0;if(S.hint[S.r])st2=Math.min(st2,2);S.stars[S.r]=st2;res.net=n;
   res.newB=[];for(const b of BADGES){if(!S.badges[b.id]&&b.id!=='surv'&&b.ok()){S.badges[b.id]=S.r+1;res.newB.push(b)}}
-  S.hist.push({lab:'R'+(S.r+1),...S.k,cash:S.cash});
+  S.hist.push({lab:'R'+(S.r+1),...S.k,cash:S.cash,sc:score()});
   S.reports[S.r]={...res,after:{...S.k,cash:S.cash},title:R().title};
   view.tab='res';draw();
   if(window.fxBurst&&(S.stars[S.r]>=2||res.newB.length))window.fxBurst(S.stars[S.r]===3?5:2);
@@ -534,7 +545,7 @@ function advance(){ S.res=null;S.step=0;
   if(S.ended||S.r===ROUNDS.length-1){S.ended=S.ended||'done';const b=BADGES.find(x=>x.id==='surv');if(b.ok())S.badges.surv=6;view.tab='end'} else {S.r++;S.step=nextStepIdx(0);view.tab='memo'}
   draw();window.scrollTo({top:0,behavior:'smooth'}) }
 function score(){const k=S.k;let s=.2*k.CI+.2*k.TA+.15*k.PL+.2*k.ST+.25*k.BC+Math.min(8,Math.max(0,S.cash)/3);if(S.f.over)s-=12;if(S.ended==='fired')s=Math.min(s,40);return Math.max(0,Math.round(s))}
-function grade(s){return s>=70?['A','Innovation leader']:s>=60?['B','Solid builder']:s>=50?['C','Cautious mover']:['D','Stalled']}
+function grade(s){return s>=75?['A','Innovation leader']:s>=65?['B','Solid builder']:s>=55?['C','Cautious mover']:['D','Stalled']}
 
 /* ---------- charts ---------- */
 function lineChart(el,cfg){
@@ -565,6 +576,7 @@ function mountCharts(){
   document.querySelectorAll('[data-chart]').forEach(el=>{el.innerHTML='<svg role="img"></svg><div class="tip"></div>';const kind=el.dataset.chart;
     if(kind==='battery'){el.querySelector('svg').setAttribute('aria-label','Battery pack prices fell from 1,160 dollars per kWh in 2010 to 288 in 2016');lineChart(el,{labels:['2010','2011','2012','2013','2014','2015','2016'],series:[{name:'Pack price',c:'var(--s2)',values:[1160,899,707,650,577,373,288]}],min:0,max:1200,ticks:[0,400,800,1200],fmt:v=>'$'+v.toLocaleString('en-US')})}
     if(kind==='kpi'){el.querySelector('svg').setAttribute('aria-label','Your five scores over the rounds');lineChart(el,{labels:S.hist.map(h=>h.lab),series:Object.keys(KN).map(k=>({name:SH[k],c:KC[k],values:S.hist.map(h=>h[k])})),min:0,max:100,ticks:[0,25,50,75,100]})}
+    if(kind==='score'){el.querySelector('svg').setAttribute('aria-label','Projected final score over the stages');lineChart(el,{labels:S.hist.map(h=>h.lab),endOnly:1,series:[{name:'Projected score',c:'var(--acc)',values:S.hist.map(h=>h.sc)}],min:0,max:100,ticks:[0,25,50,75,100]})}
     if(kind==='cash'){el.querySelector('svg').setAttribute('aria-label','Cash left over the rounds');lineChart(el,{labels:S.hist.map(h=>h.lab),endOnly:1,series:[{name:'Cash left',c:'var(--s3)',values:S.hist.map(h=>h.cash)}],min:Math.min(0,...S.hist.map(h=>h.cash)),max:BUDGET,ticks:[0,20,40,60],fmt:v=>'₹'+v})}
   });
 }
@@ -629,19 +641,34 @@ function reportHTML(rp,i,live){const dec=sumK(rp.col.items),ev=sumK(rp.evItems),
  const ic=(t,d)=>Object.keys(d).every(k=>k==='cash')?'<span class="ic z">₹</span>':t>0?'<span class="ic g">✓</span>':t<0?'<span class="ic b">✗</span>':'<span class="ic z">•</span>';
  return `${live&&rp.newB.length?rp.newB.map(b=>`<div class="toast pop">Badge unlocked: ${esc(b.n)}. ${esc(b.d)}.</div>`).join(''):''}
  <div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">Stage ${i+1} results · ${esc(rp.title)}</h3><span>${starsHTML(S.stars[i])} <span class="note">${S.hint[i]?'(hint used)':''}</span></span></div>
- <p class="note">Stars come from your own decisions: net score change ${rp.net>0?'+':''}${rp.net} (3 stars at +15, 2 at +6, 1 at 0 or more).</p>
+ <p class="note">Stars come from your own decisions: net score change ${rp.net>0?'+':''}${rp.net} (3 stars at +18, 2 at +8, 1 at +1 or more).</p>
  <h3>Net impact this stage</h3>${impactBars(tot)}
  <div class="ev" style="margin-top:16px"><b>Market event:</b> ${esc(rp.ev)}${rp.evItems.filter(x=>x.text).map(x=>`<br>${esc(x.text)} ${deltaChips(x.delta)}`).join('')}</div>
  <h3>Impact breakdown</h3><div class="scroll"><table><thead><tr><th>Source</th>${Object.keys(KN).map(k=>`<th class="n">${SH[k]}</th>`).join('')}<th class="n">Cash</th></tr></thead><tbody>${row('Your decisions',dec)}${row('Market event',ev)}${row('Market ups and downs',{...rp.noise,cash:0})}${row('Total change',tot,'tot')}</tbody></table></div>
  <h3>Coach's notes on your decisions</h3>${rp.col.items.filter(x=>x.text).map(x=>`<div class="item">${ic(x.tone,x.delta)}<div><p>${esc(x.text)}</p>${deltaChips(x.delta)} ${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}</div></div>`).join('')}
  ${live?`${S.ended==='fired'?`<div class="ev" style="margin-top:16px"><b>The board has replaced you.</b> Board confidence fell below 20.</div>`:''}<div class="bar"><span class="note">Projected final score now: ${score()}</span><button class="go" id="adv">${S.ended||S.r===ROUNDS.length-1?'See the final debrief':`Continue to stage ${S.r+2}: ${STAGES[S.r+1]}`}</button></div>`:''}</div>`}
+function chartsView(){
+ const n=S.reports.length,sel=view.cr==null||view.cr>=n?'all':view.cr;
+ const pick=`<div class="seg" role="group" aria-label="Choose what to review"><button data-cr="all" aria-pressed="${sel==='all'}">All stages (cumulative)</button>${S.reports.map((r,i)=>`<button data-cr="${i}" aria-pressed="${sel===i}">Stage ${i+1}</button>`).join('')}</div>`;
+ if(!n)return `<div class="card"><h3>Charts</h3><p class="note">Charts appear here after you finish your first stage. You can then review each stage on its own or all stages together.</p></div>`;
+ if(sel==='all'){const tot=S.stars.reduce((a,b)=>a+b,0),spent=S.spend.reduce((a,b)=>a+(b||0),0),mx=Math.max(20,...S.reports.map(r=>Math.abs(r.net)));
+  return pick+`<div class="tiles"><div class="tile"><div class="lab">Projected score</div><div class="big">${score()}</div><div class="ch note">grade ${grade(score())[0]} if the year ended now</div></div><div class="tile"><div class="lab">Stars</div><div class="big">${tot}<span class="note" style="font-size:16px"> / ${n*3}</span></div><div class="ch note">across ${n} stage${n>1?'s':''}</div></div><div class="tile"><div class="lab">Spent so far</div><div class="big">${cr(spent)}</div><div class="ch note">${cr(S.cash)} left</div></div></div>
+  <div class="card"><h3>Projected final score, stage by stage</h3><div class="fig sm" data-chart="score"></div></div>
+  <div class="card"><h3>All five scores, cumulative</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
+  <div class="grid2"><div class="card"><h3>Net change from your decisions</h3>${S.reports.map((r,i)=>{const w=Math.min(50,Math.abs(r.net)/mx*50);return `<div class="hb"><span>Stage ${i+1}</span><span class="tr"><span class="mid"></span><i style="${r.net>=0?'left:50%':'right:50%'};width:${w}%;background:${r.net>=0?'var(--pos)':'var(--neg)'}"></i></span><span class="n ${r.net>0?'up':r.net<0?'dn':''}">${r.net>0?'+':''}${r.net}</span></div>`}).join('')}<p class="note">Sum of the five score changes caused by your own choices (luck excluded).</p></div>
+  <div class="card"><h3>Cash left</h3><div class="fig sm" data-chart="cash"></div></div></div>
+  <div class="card"><h3>Stage-by-stage summary</h3><div class="scroll"><table><thead><tr><th>Stage</th><th>Stars</th><th class="n">Decisions</th><th class="n">Event</th><th class="n">Spend</th><th class="n">Score after</th></tr></thead><tbody>${S.reports.map((r,i)=>{const e=netK(sumK(r.evItems));return `<tr><td>${i+1}. ${STAGES[i]}</td><td>${starsHTML(S.stars[i])}</td><td class="n ${r.net>0?'up':r.net<0?'dn':''}">${r.net>0?'+':''}${r.net}</td><td class="n ${e>0?'up':e<0?'dn':''}">${e>0?'+':''}${e}</td><td class="n">${cr(S.spend[i]||0)}</td><td class="n">${S.hist[i+1].sc}</td></tr>`}).join('')}</tbody></table></div></div>`}
+ const rp=S.reports[sel];
+ return pick+`<div class="card"><h3>Stage ${sel+1}: before and after</h3><div class="legend"><span><span class="sw" style="background:var(--mute)"></span>Before</span><span><span class="sw" style="background:var(--acc)"></span>After</span></div>${Object.keys(KN).map(k=>`<div class="pair"><span>${KN[k]}</span><span><i class="b0" style="width:${rp.before[k]}%"></i><i class="b1" style="width:${rp.after[k]}%"></i></span><span class="n">${rp.before[k]} → <b>${rp.after[k]}</b></span></div>`).join('')}<div class="pair"><span>Cash (₹ Cr)</span><span><i class="b0" style="width:${Math.max(0,rp.before.cash)/BUDGET*100}%"></i><i class="b1" style="width:${Math.max(0,rp.after.cash)/BUDGET*100}%"></i></span><span class="n">${rp.before.cash} → <b>${rp.after.cash}</b></span></div></div>`+reportHTML(rp,sel,false);
+}
 function gameView(){
   const rd=R(),st=curStep();
   const head=`<div class="kicker">Stage ${S.r+1} of 6 · Months ${rd.m[0]}–${rd.m[1]} (${MONTHS[rd.m[0]-1]} – ${MONTHS[rd.m[1]-1]})</div><h2>${rd.title}</h2><div class="chips">${rd.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
   if(view.tab==='res')return head+reportHTML(S.reports[S.r],S.r,true);
-  const tabs=`<div class="tabs" role="tablist">${[['dash','Dashboard'],['memo','Case memo'],['ex','Exhibits'],['dec','Decisions'],['rep','Reports'],['con','Concepts']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${view.tab===k}">${l}${k==='dec'?'<span class="dot"></span>':''}</button>`).join('')}</div>`;
+  const tabs=`<div class="tabs" role="tablist">${[['dash','Dashboard'],['charts','Charts'],['memo','Case memo'],['ex','Exhibits'],['dec','Decisions'],['rep','Reports'],['con','Concepts']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${view.tab===k}">${l}${k==='dec'?'<span class="dot"></span>':''}</button>`).join('')}</div>`;
   let b='';
   if(view.tab==='dash')b=dashboard();
+  if(view.tab==='charts')b=chartsView();
   if(view.tab==='memo')b=`<div class="card memo"><div class="memohead">To: Head of Future Mobility · From: Office of the CEO · Re: ${rd.title}</div>${rd.memo()}<div class="bar"><span class="note">Check the exhibits, then decide.</span><button class="go" data-tab="ex">Read the exhibits</button></div></div>`;
   if(view.tab==='ex')b=`<div class="card">${rd.ex()}<div class="bar"><span></span><button class="go" data-tab="dec">Go to decisions</button></div></div>`;
   if(view.tab==='dec'){const fields=st.fields();b=`<form class="card" id="form">${st.intro?st.intro():''}${fields.map(fieldHTML).join('')}
@@ -655,9 +682,9 @@ function endView(){
   const s=score(),[g,gl]=grade(s),tot=S.stars.reduce((a,b)=>a+b,0);
   const good=S.lessons.filter(l=>l.tone>0),bad=S.lessons.filter(l=>l.tone<0);
   const byTag=arr=>{const m={};arr.forEach(l=>{(m[l.tag]=m[l.tag]||[]).push(l)});return Object.entries(m)};
-  const logTxt=`Full Throttle simulation · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/10\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
+  const logTxt=`MBA Simulator (CEI) · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/10\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
   return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of 10 badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'never clearly defined'}[S.f.need]||'not reached')}</p></div></div>
-  <div class="card"><h3>Your year in one chart</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
+  <div class="card"><h3>Projected final score, stage by stage</h3><div class="fig sm" data-chart="score"></div></div><div class="card"><h3>Your year in one chart</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
   <div class="card"><h3>Stage by stage</h3><table class="stack"><thead><tr><th>Stage</th><th>Stars</th><th class="n">Net from decisions</th><th class="n">Spend</th></tr></thead><tbody>${S.reports.map((rp,i)=>`<tr><td>${i+1}. ${STAGES[i]}</td><td>${starsHTML(S.stars[i])}</td><td class="n">${rp.net>0?'+':''}${rp.net}</td><td class="n">${cr(S.spend[i]||0)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h3>Badges</h3>${badgeGrid(true)}</div>
   <div class="grid2"><div class="card"><h3>What worked</h3>${byTag(good).slice(0,6).map(([t,l])=>`<p><span class="chip">${esc(t)}</span><br>${esc(l[0].text)}</p>`).join('')||'<p class="note">Little went right this time.</p>'}</div>
@@ -673,10 +700,12 @@ function endView(){
   <div class="card"><h3>Your decision log</h3><p class="note">Copy this into your submission or your viva notes.</p><textarea id="logtxt" readonly>${esc(logTxt)}</textarea><div class="bar"><button class="ghost" id="copy">Copy log</button><button class="go" id="again">Play a new scenario</button></div></div>`;
 }
 function side(){
-  if(!S)return `<div class="card"><h3>Before you play</h3><p class="note">Read the case, skim the concepts, then take the readiness check. It takes about 6 minutes and gives you a head start.</p><ol class="log" style="padding-left:18px">${OB.map((t,i)=>`<li ${view.ob===i?'style="font-weight:600"':''}>${t}</li>`).join('')}</ol></div>`;
+  if(!S)return `<div class="card"><h3>Progress</h3><div class="prog" style="--n:4">${OB.map((t,i)=>`<i class="${i<view.ob?'d':i===view.ob?'c':''}"></i>`).join('')}</div><p class="note" style="margin:0">Briefing step ${view.ob+1} of 4 · the game starts after the readiness check</p></div><div class="card"><h3>Before you play</h3><p class="note">Read the case, skim the concepts, then take the readiness check. It takes about 6 minutes and gives you a head start.</p><ol class="log" style="padding-left:18px">${OB.map((t,i)=>`<li ${view.ob===i?'style="font-weight:600"':''}>${t}</li>`).join('')}</ol></div>`;
   const b=S.res?S.res.before:null,tot=S.stars.reduce((a,c)=>a+c,0);
   const row=(k,label,val,pct,cls='')=>{const d=b?Math.round(((k==='cash'?S.cash:S.k[k])-b[k])*10)/10:0;return `<div class="k ${cls}"><div class="l"><span>${label}</span><span class="v">${val}${d?` <span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</span>`:''}</span></div><div class="t"><i style="width:${Math.max(0,Math.min(100,pct))}%;${k!=='cash'?`background:${KC[k]}`:''}"></i></div></div>`};
-  return `<div class="card"><h3>Scoreboard</h3><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>${starsHTML(Math.min(3,Math.round(tot/Math.max(1,S.stars.length))))} <span class="note">${tot}/18 stars</span></span><span class="note">Score ${score()}</span></div>
+  const done=S.reports.length,inRes=view.tab==='res',cur=done-(inRes?1:0),pct=Math.round(done/6*100),mo=ROUNDS[Math.min(5,S.r)].m[inRes?1:0];
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Progress</h3><b>${pct}%</b></div><div class="prog" style="--n:6">${STAGES.map((t,i)=>`<i title="${t}" class="${i<done?'d':i===S.r&&!inRes?'c':''}"></i>`).join('')}</div><p class="note" style="margin:0">Stage ${Math.min(6,S.r+1)} of 6 · month ${mo} of 12${!inRes&&done<6?` · now: ${STAGES[S.r]}`:''}</p></div>
+  <div class="card"><h3>Scoreboard</h3><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>${starsHTML(Math.min(3,Math.round(tot/Math.max(1,S.stars.length))))} <span class="note">${tot}/18 stars</span></span><span class="note">Score ${score()}</span></div>
   ${row('cash','Cash left',cr(S.cash),S.cash/BUDGET*100,'cash')}${Object.keys(KN).map(k=>row(k,KN[k],S.k[k],S.k[k])).join('')}
   <p class="note" style="margin:0">Scenario ${S.seed}${S.f.route?` · ${esc(ROUTE_NAMES[S.f.route])}`:''}</p></div>
   <div class="card"><h3>Badges ${Object.keys(S.badges).length}/10</h3>${Object.keys(S.badges).length?badgeGrid(false):'<p class="note">None yet. Good decisions unlock them.</p>'}</div>`;
@@ -694,6 +723,7 @@ function bind(){
   document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>{view.ob=+b.dataset.ob;draw();window.scrollTo({top:0})});
   document.querySelectorAll('input[name^="q"]').forEach(i=>i.onchange=()=>{view.seed=q('seedin')?.value||view.seed;view.quiz[+i.name.slice(1)]=+i.value;draw()});
   if(q('start'))q('start').onclick=()=>{const right=QUIZ.filter((x,i)=>view.quiz[i]===x.a).length;newGame(parseInt(q('seedin').value,10)||1234,right*2);draw();window.scrollTo({top:0})};
+  document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{view.cr=b.dataset.cr==='all'?null:+b.dataset.cr;draw()});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=e=>{e.preventDefault();view.tab=b.dataset.tab;view.err='';draw()});
   const form=q('form');
   if(form){form.onsubmit=e=>{e.preventDefault();submit()};
@@ -705,8 +735,8 @@ function bind(){
   if(q('again'))q('again').onclick=()=>{S=null;view={ob:0,tab:'memo',err:'',quiz:{}};draw();window.scrollTo({top:0})};
   if(q('copy'))q('copy').onclick=()=>{const t=q('logtxt');try{navigator.clipboard.writeText(t.value).then(()=>q('copy').textContent='Copied',()=>t.select())}catch(e){t.select()}};
 }
-function themeBtn(){const d=document.documentElement.dataset.theme==='dark';const b=document.getElementById('tt');b.innerHTML=d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>White background':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark background';b.setAttribute('aria-label',d?'Switch to white background':'Switch to dark background')}
-document.getElementById('tt').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ft-theme',r.dataset.theme)}catch(e){}themeBtn();draw();window.fxTheme&&window.fxTheme()};
+function themeBtn(){const d=document.documentElement.dataset.ft==='dark';const b=document.getElementById('tt');b.innerHTML=d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>White background':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark background';b.setAttribute('aria-label',d?'Switch to white background':'Switch to dark background')}
+document.getElementById('tt').onclick=()=>{const r=document.documentElement;r.dataset.ft=r.dataset.ft==='dark'?'light':'dark';try{localStorage.setItem('mbasim-theme',r.dataset.ft)}catch(e){}themeBtn();draw();window.fxTheme&&window.fxTheme()};
 themeBtn();
 function initFX(){
  if(!window.THREE)return;const TH=THREE,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -725,7 +755,7 @@ function initFX(){
  const grp=new TH.Group();grp.add(new TH.Points(pg,pm));grp.add(new TH.LineSegments(lg,lm));s1.add(grp);
  const s2=new TH.Scene();let W=innerWidth,H=innerHeight;const oc=new TH.OrthographicCamera(0,W,0,-H,-10,10);
  const fxs=[];let cA,cB,cG;
- const recolor=()=>{const dk=document.documentElement.dataset.theme==='dark';cA=new TH.Color(css('--mute')||'#888');cB=new TH.Color(css('--acc')||'#1f5fd6');cG=new TH.Color(css('--gold')||'#c99700');lm.color=cA.clone();lm.opacity=dk?.16:.13;pm.opacity=dk?.75:.55};recolor();
+ const recolor=()=>{const dk=document.documentElement.dataset.ft==='dark';cA=new TH.Color(css('--mute')||'#888');cB=new TH.Color(css('--acc')||'#1f5fd6');cG=new TH.Color(css('--gold')||'#c99700');lm.color=cA.clone();lm.opacity=dk?.16:.13;pm.opacity=dk?.75:.55};recolor();
  const size=()=>{W=innerWidth;H=innerHeight;r1.setSize(W,H,false);r2.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();oc.right=W;oc.bottom=-H;oc.updateProjectionMatrix()};size();addEventListener('resize',size);
  const mouse={nx:0,ny:0,on:false};addEventListener('pointermove',e=>{mouse.nx=e.clientX/W*2-1;mouse.ny=-(e.clientY/H*2-1);mouse.on=true});
  const ring=Array.from({length:65},(_,i)=>new TH.Vector3(Math.cos(i/64*Math.PI*2),Math.sin(i/64*Math.PI*2),0));

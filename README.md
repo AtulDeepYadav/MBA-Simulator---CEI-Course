@@ -35,9 +35,9 @@ Five scores (0–100) plus cash from a ₹60 Cr budget:
 Customer insight, Technology access & learning, Innovation pipeline, Startup trust, Board confidence.
 
 Final score = 20% customer insight + 20% technology access + 15% pipeline + 20% startup trust + 25% board confidence, plus a bonus of up to 8 points for unspent cash. Overspending costs 12 points. A fired player is capped at 40.
-Grades: A ≥ 70, B ≥ 60, C ≥ 50, D below 50.
+Grades: A ≥ 75, B ≥ 65, C ≥ 55, D below 55. Difficulty: every score gain is scaled to 85%, board confidence starts at 56, and founders are slightly harder to convince; a near-perfect run scores about 80–87.
 
-**Gamification:** each stage earns 0–3 stars from the net score change caused by the player's own decisions (3 stars at +15, 2 at +6, 1 at 0 or more). Asking the coach for a hint caps that stage at 2 stars. Ten badges reward good practice (e.g. Field explorer, Evidence-based, Not a shark, Window builder, Lean tester, Survivor).
+**Gamification:** each stage earns 0–3 stars from the net score change caused by the player's own decisions (3 stars at +18, 2 at +8, 1 at +1 or more). Asking the coach for a hint caps that stage at 2 stars. Ten badges reward good practice (e.g. Field explorer, Evidence-based, Not a shark, Window builder, Lean tester, Survivor).
 
 ## Readings the game is built on
 
@@ -62,6 +62,12 @@ Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder
 
 One self-contained HTML file (HTML, CSS, vanilla JavaScript). No build step, no backend. IBM Plex Sans loads from Google Fonts and three.js (r128) from cdnjs; offline, the game falls back to system fonts and simply runs without the 3D effects.
 
-**Theme:** a toggle in the header switches between a white and a dark background (remembered in the browser).
+**Branding:** the header reads "MBA Simulator · Corporate Entrepreneurship & Innovation"; the company names are not shown in the header so they do not give the answer away.
+
+**Theme:** opens on a white background; a header toggle switches to a black background with neon green and orange accents (remembered in the browser). The game uses its own theme attribute, so a dark-mode host page cannot force it dark.
+
+**Charts tab:** review performance either cumulatively (projected score, all five scores, net change from decisions per stage, cash, stage summary table) or one stage at a time (before vs after bars, net impact, impact breakdown, coach's notes).
+
+**Progress bar:** shown above the scoreboard, with stage, month and percent complete (and briefing progress before the game starts).
 
 **three.js effects:** a background 3D innovation network that tilts with the mouse and lights up near the cursor; a particle outline that traces whatever card or button you hover; ripples when you click or select an option; and a celebration burst when a stage earns 2+ stars or unlocks a badge. All motion is turned off for users who prefer reduced motion.
