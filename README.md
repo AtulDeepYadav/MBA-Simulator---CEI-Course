@@ -6,12 +6,12 @@ A single-player, browser-based classroom simulation for the CEI 2026 course (Opt
 
 ## Before you play
 
-Four short steps (about 6 minutes): **The case** (brief plus Exhibits A–C on TVS, the Indian two-wheeler market and Ultraviolette), **Key concepts** (10 illustrated concept cards from the readings and sessions), **How to play** (stages, scores, stars, badges), and a 3-question **Readiness check** (each right answer adds +2 starting board confidence).
+Three short steps (about 5 minutes): **The case** (brief plus Exhibits A–C on TVS, the Indian two-wheeler market and Ultraviolette), **Key concepts** (10 illustrated concept cards from the readings and sessions), and **How to play** (stages, scores, stars, 9 badges), which ends with the scenario code and the **Start the simulation** button.
 
 ## How to play
 
 1. Open `index.html` in any modern browser, or use the hosted link (see below).
-2. Complete the four briefing steps, note the scenario code and click **Start the simulation**. Entering the same code and making the same choices replays the same game.
+2. Read the three briefing steps, note the scenario code at the end of How to play and click **Start the simulation**. Entering the same code and making the same choices replays the same game.
 3. In each stage, use the console tabs: **Dashboard** (score tiles, trend chart, cash and spending charts, score table), **Case memo**, **Exhibits**, **Decisions**, **Reports** (all past stage reports) and **Concepts**.
 4. A **Results report** shows the net impact on each score, an impact breakdown table (your decisions vs the market event vs normal ups and downs), the coach's notes on each decision, and the stars earned.
 5. After Round 6, the **Debrief** shows your grade, what worked and what hurt, the real TVS–Ultraviolette story, discussion questions, and a decision log you can copy.
@@ -37,7 +37,7 @@ Customer insight, Technology access & learning, Innovation pipeline, Startup tru
 Final score = 20% customer insight + 20% technology access + 15% pipeline + 20% startup trust + 25% board confidence, plus a bonus of up to 8 points for unspent cash. Overspending costs 12 points. A fired player is capped at 40.
 Grades: A ≥ 75, B ≥ 65, C ≥ 55, D below 55. Difficulty: every score gain is scaled to 85%, board confidence starts at 56, and founders are slightly harder to convince; a near-perfect run scores about 80–87.
 
-**Gamification:** each stage earns 0–3 stars from the net score change caused by the player's own decisions (3 stars at +18, 2 at +8, 1 at +1 or more). Asking the coach for a hint caps that stage at 2 stars. Ten badges reward good practice (e.g. Field explorer, Evidence-based, Not a shark, Window builder, Lean tester, Survivor).
+**Gamification:** each stage earns 0–3 stars from the net score change caused by the player's own decisions (3 stars at +18, 2 at +8, 1 at +1 or more). Asking the coach for a hint caps that stage at 2 stars. Nine badges reward good practice (e.g. Field explorer, Evidence-based, Not a shark, Window builder, Lean tester, Survivor).
 
 ## Readings the game is built on
 

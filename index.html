@@ -491,21 +491,16 @@ const HINTS=['Look before you leap. Scanning customers and startups pays off lat
 'Stand by your partners in hard times, and keep the core business safe while you grow.'];
 
 const BADGES=[
- {id:'prep',n:'Well prepared',d:'All 3 readiness questions right',ok:()=>S.bonus>=6},
- {id:'scout',n:'Signal spotter',d:'Scanned two sources in Round 1',ok:()=>(S.f.scan||[]).length>=2},
+ {id:'scout',n:'Signal spotter',d:'Scanned two sources in Stage 1',ok:()=>(S.f.scan||[]).length>=2},
  {id:'field',n:'Field explorer',d:'Did real field research',ok:()=>(S.f.meth||[]).some(m=>m==='ride'||m==='dealer')},
  {id:'evid',n:'Evidence-based',d:'Problem statement backed by research',ok:()=>S.f.need&&S.f.need!=='none'},
  {id:'fit',n:'Right route',d:'Route fits the customer problem',ok:()=>S.f.fit>=2},
  {id:'shark',n:'Not a shark',d:'Fair terms from the first offer; founders felt safe',ok:()=>S.f.shark===false&&!S.f.wasShark},
  {id:'window',n:'Window builder',d:'2+ learning mechanisms, not a pure financial bet',ok:()=>(S.f.mech||[]).length>=2&&S.f.obj!=='fin'},
  {id:'lean',n:'Lean tester',d:'Tested with small rider trials',ok:()=>S.f.test==='trials'},
- {id:'loyal',n:'Stood by them',d:'Kept backing the work in Round 6',ok:()=>['pro','mile','stake','contract','renew','full'].includes(S.f.next)},
+ {id:'loyal',n:'Stood by them',d:'Kept backing the work in Stage 6',ok:()=>['pro','mile','stake','contract','renew','full'].includes(S.f.next)},
  {id:'surv',n:'Survivor',d:'Never overspent; board at 50+ at the end',ok:()=>S.ended==='done'&&!S.f.over&&S.k.BC>=50}];
 
-const QUIZ=[
- {q:'According to Katila et al. (2008), which defence makes startups more willing to take money from a big company?',o:['Strong patents','Trade secrecy and taking corporate money later','Agreeing to exclusivity'],a:1,why:'Patents were not significant. Secrecy and timing (after VCs are in) protect the startup.'},
- {q:'According to Dushnitsky & Lenox (2006), corporate venture capital creates value for the investor mainly when…',o:['the goal is strategic: a window on new technology','the goal is financial return','the investor buys a majority stake'],a:0,why:'Only strategically motivated CVC was linked to higher firm value.'},
- {q:'Design thinking begins with…',o:['building a prototype','empathising with the customer','choosing the technology'],a:1,why:'Empathise first: soak up the customer\'s pain, then define the problem.'}];
 
 const svgT=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="currentColor" ${o}>${t}</text>`;
 const CONCEPTS=[
@@ -612,9 +607,9 @@ const conceptCards=()=>`<div class="grid2">${CONCEPTS.map(c=>`<div class="card c
 
 /* ---------- onboarding ---------- */
 const BIKE_UNUSED=`<svg viewBox="0 0 400 260" role="img" aria-label="An electric motorcycle on the road"><rect x="0" y="190" width="400" height="70" fill="#4a3a86"/><path d="M0 222h400" stroke="#c8f031" stroke-width="4" stroke-dasharray="18 14"/><g transform="translate(110 92)"><ellipse cx="90" cy="102" rx="110" ry="8" fill="#1b1340" opacity=".6"/><circle cx="30" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="152" cy="78" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="30" cy="78" r="6" fill="#c8f031"/><circle cx="152" cy="78" r="6" fill="#c8f031"/><path d="M30 78 L70 40 L120 40 L152 78" fill="none" stroke="#e9e4fb" stroke-width="8" stroke-linejoin="round"/><path d="M62 30 h66 l-12 26 h-48z" fill="#5b45b0"/><rect x="74" y="34" width="34" height="16" rx="3" fill="#c8f031"/><path d="M84 36 l-6 8 h8 l-4 6" stroke="#2e1f5e" stroke-width="3" fill="none"/><path d="M120 40 l18 -22 h14" stroke="#e9e4fb" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M58 28 q-14 -18 -36 -16" stroke="#e9e4fb" stroke-width="6" fill="none" stroke-linecap="round"/></g><g fill="#c8f031" opacity=".85"><rect x="20" y="120" width="40" height="4"/><rect x="40" y="136" width="56" height="4"/><rect x="10" y="152" width="70" height="4"/></g></svg>`;
-const OB=['The case','Key concepts','How to play','Readiness check'];
+const OB=['The case','Key concepts','How to play'];
 function obNav(){return `<nav class="obnav" aria-label="Before you play">${OB.map((t,i)=>`<button data-ob="${i}" aria-current="${view.ob===i}">${i+1}. ${t}</button>`).join('')}</nav>`}
-function obNext(label){return `<div class="bar"><span class="note">Step ${view.ob+1} of 4</span><button class="go" data-ob="${view.ob+1}">${label}</button></div>`}
+function obNext(label){return `<div class="bar"><span class="note">Step ${view.ob+1} of 3</span><button class="go" data-ob="${view.ob+1}">${label}</button></div>`}
 function caseView(){return `<div class="hero"><div><div class="kicker">Case · 25-minute single-player simulation</div><h1>Can a petrol giant learn to ride electric?</h1><p>July 2017. You are TVS Motor's new Head of Future Mobility. In 12 months and 6 decision stages you must build TVS's electric-vehicle capability, working with (or without) a young startup called Ultraviolette Automotive.</p></div><div class="hstats"><div><span>Your role</span><b>Head of Future Mobility</b></div><div><span>Budget</span><b>${cr(BUDGET)}</b></div><div><span>Timeline</span><b>12 months · 6 stages</b></div><div><span>Play time</span><b>About 25 minutes</b></div></div></div>
  <div class="card memo"><div class="memohead">Case brief · Read this before you start (about 4 minutes)</div>
  <h3>The company</h3><p>TVS Motor is one of India's large two-wheeler makers, based in Hosur near Chennai. It is profitable and growing, with popular petrol scooters and motorcycles, strong factories, a deep supplier base and a dealer network across India (Exhibit A).</p>
@@ -641,14 +636,8 @@ function howView(){return `<div class="card"><h2>How to play</h2><p>The game run
  <tr><td><span class="sw" style="background:var(--s4)"></span> Startup trust</td><td>How safe startups feel with TVS</td><td>offer what they need, respect their IP</td><td>act like a shark: exclusivity, control</td></tr>
  <tr><td><span class="sw" style="background:var(--s5)"></span> Board confidence</td><td>Whether the board backs you</td><td>protect the core, show evidence</td><td>overspend, bet big without evidence</td></tr></tbody></table>
  <p class="note">Final score = 20% insight + 20% technology access + 15% pipeline + 20% trust + 25% board, plus up to 8 points for unspent cash. Overspending costs 12 points. If board confidence falls below 20, you are replaced.</p></div>
- <div class="card"><h3>Stars, badges and hints</h3><p>Each stage earns <b>0–3 stars</b> based on how much your own decisions (not luck) improved your scores. Each stage also has a <b>coach's hint</b>: it helps, but caps that stage at 2 stars. Unlock up to 10 badges:</p>${badgeGrid(true)}${obNext('Next: readiness check')}</div>`}
-function readyView(){const ans=view.quiz;const done=QUIZ.every((q,i)=>ans[i]!=null);const right=QUIZ.filter((q,i)=>ans[i]===q.a).length;
- return `<div class="card"><h2>Readiness check</h2><p>Three quick questions. Each right answer adds <b>+2 board confidence</b> at the start: the board trusts a prepared leader.</p>
- ${QUIZ.map((q,i)=>`<div class="q"><fieldset><legend style="font-size:16px">${i+1}. ${esc(q.q)}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''} ${ans[i]!=null?'disabled':''}><span>${esc(o)}</span></label>`).join('')}</fieldset>${ans[i]!=null?`<div class="fb ${ans[i]===q.a?'up':'dn'}">${ans[i]===q.a?'Correct.':'Not quite.'} ${esc(q.why)}</div>`:''}</div>`).join('')}
- <div class="bar"><div class="seed"><label for="seedin" class="note">Scenario code</label><input id="seedin" inputmode="numeric" value="${view.seed||(view.seed=Math.floor(1000+Math.random()*9000))}"><span class="note">${done?`Preparation bonus: +${right*2} board confidence`:'Answer all three to unlock your bonus'}</span></div><button class="go" id="start">Start the simulation</button></div>
- <p class="note">The same scenario code and the same choices replay the same game.</p></div>`}
-
-/* ---------- game views ---------- */
+ <div class="card"><h3>Stars, badges and hints</h3><p>Each stage earns <b>0–3 stars</b> based on how much your own decisions (not luck) improved your scores. Each stage also has a <b>coach's hint</b>: it helps, but caps that stage at 2 stars. Unlock up to 9 badges:</p>${badgeGrid(true)}</div>
+ <div class="card"><h3>Ready to start?</h3><p class="note">You can replay any game: the same scenario code and the same choices always give the same result.</p><div class="bar"><div class="seed"><label for="seedin" class="note">Scenario code</label><input id="seedin" inputmode="numeric" value="${view.seed||(view.seed=Math.floor(1000+Math.random()*9000))}"></div><button class="go" id="start">Start the simulation</button></div></div>`}
 function stagesBar(){return STAGES.map((s,i)=>{let c='',st='';if(S){if(view.tab==='end'||i<S.r||(i===S.r&&view.tab==='res'))c='done';else if(i===S.r)c='now';if(S.stars[i]!=null&&c==='done')st=`<span class="st">${'★'.repeat(S.stars[i])}${'☆'.repeat(3-S.stars[i])}</span>`}
   return `<div class="${c}"><b>${i+1}. ${s}</b><span class="m">${MONTHS[ROUNDS[i].m[0]-1]}–${MONTHS[ROUNDS[i].m[1]-1]}</span> ${st}</div>`}).join('')}
 function dashboard(){const prev=S.hist[S.hist.length-2]||S.hist[0],cur=S.hist[S.hist.length-1];
@@ -703,8 +692,8 @@ function endView(){
   const s=score(),[g,gl]=grade(s),tot=S.stars.reduce((a,b)=>a+b,0);
   const good=S.lessons.filter(l=>l.tone>0),bad=S.lessons.filter(l=>l.tone<0);
   const byTag=arr=>{const m={};arr.forEach(l=>{(m[l.tag]=m[l.tag]||[]).push(l)});return Object.entries(m)};
-  const logTxt=`MBA Simulator (CEI) · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/10\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
-  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of 10 badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc(({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'a technology idea, not a customer problem'}[S.f.prob]||'not reached')+(S.f.prob&&S.f.prob!=='none'?(evid()?' (evidence-backed)':' (not backed by research)'):''))}</p></div></div>
+  const logTxt=`MBA Simulator (CEI) · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/${BADGES.length}\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
+  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of ${BADGES.length} badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc(({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'a technology idea, not a customer problem'}[S.f.prob]||'not reached')+(S.f.prob&&S.f.prob!=='none'?(evid()?' (evidence-backed)':' (not backed by research)'):''))}</p></div></div>
   <div class="card"><h3>Projected final score, stage by stage</h3><div class="fig sm" data-chart="score"></div></div><div class="card"><h3>Your year in one chart</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
   <div class="card"><h3>Stage by stage</h3><table class="stack"><thead><tr><th>Stage</th><th>Stars</th><th class="n">Net from decisions</th><th class="n">Spend</th></tr></thead><tbody>${S.reports.map((rp,i)=>`<tr><td>${i+1}. ${STAGES[i]}</td><td>${starsHTML(S.stars[i])}</td><td class="n">${rp.net>0?'+':''}${rp.net}</td><td class="n">${cr(S.spend[i]||0)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h3>Badges</h3>${badgeGrid(true)}</div>
@@ -721,7 +710,7 @@ function endView(){
   <div class="card"><h3>Your decision log</h3><p class="note">Copy this into your submission or your viva notes.</p><textarea id="logtxt" readonly>${esc(logTxt)}</textarea><div class="bar"><button class="ghost" id="copy">Copy log</button><button class="go" id="again">Play a new scenario</button></div></div>`;
 }
 function side(){
-  if(!S)return `<div class="card"><h3>Progress</h3><div class="prog" style="--n:4">${OB.map((t,i)=>`<i class="${i<view.ob?'d':i===view.ob?'c':''}"></i>`).join('')}</div><p class="note" style="margin:0">Briefing step ${view.ob+1} of 4 · the game starts after the readiness check</p></div><div class="card"><h3>Before you play</h3><p class="note">Read the case, skim the concepts, then take the readiness check. It takes about 6 minutes and gives you a head start.</p><ol class="log" style="padding-left:18px">${OB.map((t,i)=>`<li ${view.ob===i?'style="font-weight:600"':''}>${t}</li>`).join('')}</ol></div>`;
+  if(!S)return `<div class="card"><h3>Progress</h3><div class="prog" style="--n:3">${OB.map((t,i)=>`<i class="${i<view.ob?'d':i===view.ob?'c':''}"></i>`).join('')}</div><p class="note" style="margin:0">Briefing step ${view.ob+1} of 3 · start the game from How to play</p></div><div class="card"><h3>Before you play</h3><p class="note">Read the case, skim the concepts, then check how to play. It takes about 5 minutes.</p><ol class="log" style="padding-left:18px">${OB.map((t,i)=>`<li ${view.ob===i?'style="font-weight:600"':''}>${t}</li>`).join('')}</ol></div>`;
   const b=S.res?S.res.before:null,tot=S.stars.reduce((a,c)=>a+c,0);
   const row=(k,label,val,pct,cls='')=>{const d=b?Math.round(((k==='cash'?S.cash:S.k[k])-b[k])*10)/10:0;return `<div class="k ${cls}"><div class="l"><span>${label}</span><span class="v">${val}${d?` <span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</span>`:''}</span></div><div class="t"><i style="width:${Math.max(0,Math.min(100,pct))}%;${k!=='cash'?`background:${KC[k]}`:''}"></i></div></div>`};
   const done=S.reports.length,inRes=view.tab==='res',cur=done-(inRes?1:0),pct=Math.round(done/6*100),mo=ROUNDS[Math.min(5,S.r)].m[inRes?1:0];
@@ -729,21 +718,20 @@ function side(){
   <div class="card"><h3>Scoreboard</h3><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span>${starsHTML(Math.min(3,Math.round(tot/Math.max(1,S.stars.length))))} <span class="note">${tot}/18 stars</span></span><span class="note">Score ${score()}</span></div>
   ${row('cash','Cash left',cr(S.cash),S.cash/BUDGET*100,'cash')}${Object.keys(KN).map(k=>row(k,KN[k],S.k[k],S.k[k])).join('')}
   <p class="note" style="margin:0">Scenario ${S.seed}${S.f.route?` · ${esc(ROUTE_NAMES[S.f.route])}`:''}</p></div>
-  <div class="card"><h3>Badges ${Object.keys(S.badges).length}/10</h3>${Object.keys(S.badges).length?badgeGrid(false):'<p class="note">None yet. Good decisions unlock them.</p>'}</div>`;
+  <div class="card"><h3>Badges ${Object.keys(S.badges).length}/${BADGES.length}</h3>${Object.keys(S.badges).length?badgeGrid(false):'<p class="note">None yet. Good decisions unlock them.</p>'}</div>`;
 }
 function draw(){
   OBS.forEach(o=>o.disconnect());OBS=[];
   document.getElementById('stages').innerHTML=stagesBar();
   document.getElementById('wrap').className='wrap'+(S&&view.tab==='end'?' full':'');
-  document.getElementById('main').innerHTML=!S?obNav()+[caseView,()=>conceptCards()+`<div class="card">${obNext('Next: how to play')}</div>`,howView,readyView][view.ob]():view.tab==='end'?endView():gameView();
+  document.getElementById('main').innerHTML=!S?obNav()+[caseView,()=>conceptCards()+`<div class="card">${obNext('Next: how to play')}</div>`,howView][view.ob]():view.tab==='end'?endView():gameView();
   document.getElementById('side').innerHTML=S&&view.tab==='end'?'':side();
   mountCharts();bind();
 }
 function bind(){
   const q=s=>document.getElementById(s);
   document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>{view.ob=+b.dataset.ob;draw();window.scrollTo({top:0})});
-  document.querySelectorAll('input[name^="q"]').forEach(i=>i.onchange=()=>{view.seed=q('seedin')?.value||view.seed;view.quiz[+i.name.slice(1)]=+i.value;draw()});
-  if(q('start'))q('start').onclick=()=>{const right=QUIZ.filter((x,i)=>view.quiz[i]===x.a).length;newGame(parseInt(q('seedin').value,10)||1234,right*2);draw();window.scrollTo({top:0})};
+  if(q('start'))q('start').onclick=()=>{newGame(parseInt(q('seedin').value,10)||1234,0);draw();window.scrollTo({top:0})};
   document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{view.cr=b.dataset.cr==='all'?null:+b.dataset.cr;draw()});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=e=>{e.preventDefault();view.tab=b.dataset.tab;view.err='';draw()});
   const form=q('form');
