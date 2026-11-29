@@ -60,4 +60,8 @@ Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder
 
 ## Tech
 
-One self-contained HTML file (HTML, CSS, vanilla JavaScript). No build step, no backend. Fonts load from Google Fonts. The game falls back to system fonts offline.
+One self-contained HTML file (HTML, CSS, vanilla JavaScript). No build step, no backend. IBM Plex Sans loads from Google Fonts and three.js (r128) from cdnjs; offline, the game falls back to system fonts and simply runs without the 3D effects.
+
+**Theme:** a toggle in the header switches between a white and a dark background (remembered in the browser).
+
+**three.js effects:** a background 3D innovation network that tilts with the mouse and lights up near the cursor; a particle outline that traces whatever card or button you hover; ripples when you click or select an option; and a celebration burst when a stage earns 2+ stars or unlocks a badge. All motion is turned off for users who prefer reduced motion.
