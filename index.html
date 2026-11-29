@@ -65,6 +65,7 @@ legend{font-weight:600;font-size:16.5px;margin-bottom:4px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:8px;cursor:pointer;background:var(--card);transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--acc)}
 .opt:has(input:checked){border-color:var(--acc);background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.opt.off{opacity:.5;cursor:not-allowed}.opt.off:hover{border-color:var(--line)}.warn{color:var(--neg)!important}
 .opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc);flex:none}
 .opt b{font-weight:600}.opt .d{display:block;font-size:14px;color:var(--mute)}
 .cost{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--mute);padding-left:8px;font-variant-numeric:tabular-nums}
@@ -162,7 +163,7 @@ const MONTHS=['Jul 17','Aug','Sep','Oct','Nov','Dec','Jan 18','Feb','Mar','Apr',
 const KN={CI:'Customer insight',TA:'Technology access & learning',PL:'Innovation pipeline',ST:'Startup trust',BC:'Board confidence'};
 const SH={CI:'Insight',TA:'Tech access',PL:'Pipeline',ST:'Trust',BC:'Board'};
 const KC={CI:'var(--s1)',TA:'var(--s2)',PL:'var(--s3)',ST:'var(--s4)',BC:'var(--s5)'};
-const T={vuca:'VUCA & weak signals · Sessions 1–3',pro:'Proactive vs reactive innovation · Session 6',dt:'Design thinking · Sessions 5–6, 9',lev:'Volume, variety, average · Session 10',modes:'Four modes of innovation · Session 10',pnp:'Accelerators / Plug and Play · Session 13',cvc:'Strategic vs financial CVC · Dushnitsky & Lenox (2006)',shark:'Sharks dilemma · Katila et al. (2008)',teece:'Complementary assets · Teece (1986)',rel:'Relational rents · Dyer & Singh (1998)',surv:'Survival before growth · Sessions 1, 8, 3M case',struct:'Separate structure & culture · ABC & IBM cases',acq:'Why not just acquire? · Sessions 1, 17',test:'Early, repeated market tests · Session 14',hack:'Hackathons as low-cost experiments · Session 18'};
+const T={vuca:'VUCA & weak signals · Sessions 1–3',pro:'Proactive vs reactive innovation · Session 6',dt:'Design thinking · Sessions 5–6, 9',lev:'Volume, variety, average · Session 10',modes:'Four modes of innovation · Session 10',pnp:'Accelerators / Plug and Play · Session 13',cvc:'Strategic vs financial CVC · Dushnitsky & Lenox (2006)',shark:'Sharks dilemma · Katila et al. (2008)',teece:'Complementary assets · Teece (1986)',rel:'Relational rents · Dyer & Singh (1998)',surv:'Survival before growth · Sessions 1, 8, 3M case',struct:'Separate structure & culture · ABC & IBM cases',acq:'Why not just acquire? · Sessions 1, 17',test:'Early, repeated market tests · Session 14',hack:'Hackathons as low-cost experiments · Session 18',absorb:'Capturing the learning · Dushnitsky & Lenox (2006)'};
 const BUDGET=60;const GAIN=.85;/* difficulty: every gain is scaled to 85% */
 const STAGES=['Sense the shift','Empathise & define','Ideate & choose','Structure the deal','Test & learn','Board review'];
 let S=null,view={ob:0,tab:'memo',err:'',quiz:{}},OBS=[];
@@ -170,7 +171,7 @@ let S=null,view={ob:0,tab:'memo',err:'',quiz:{}},OBS=[];
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
-const cr=v=>'₹'+(Math.round(v*10)/10)+' Cr';
+const cr=v=>{const r=Math.round(v*10)/10;return (r<0?'−':'')+'₹'+Math.abs(r)+' Cr'};
 
 function newGame(seed,bonus){
   S={seed,rng:mulberry(seed),r:0,step:0,cash:BUDGET,k:{CI:30,TA:20,PL:25,ST:50,BC:56+bonus},f:{},ins:[],log:[],lessons:[],hist:[],ended:null,res:null,start:null,stars:[],hint:[],spend:[],badges:{},reports:[],bonus};
@@ -181,12 +182,17 @@ function Collector(){
   const items=[];
   return {items,d(delta,text,tag){
     for(const key in delta){ if(key!=='cash'&&delta[key]>0)delta[key]=Math.max(1,Math.round(delta[key]*GAIN)); if(key==='cash')S.cash=Math.round((S.cash+delta[key])*10)/10; else S.k[key]=clamp(S.k[key]+delta[key]); }
-    const tone=Object.entries(delta).reduce((a,[k2,v])=>a+v,0);
+    const tone=Object.entries(delta).reduce((a,[k2,v])=>a+(k2==='cash'?0:v),0);
     items.push({text,tag,delta,tone}); if(tag)S.lessons.push({r:S.r+1,text,tag,tone});
   }};
 }
 
 /* ---------- content ---------- */
+const evid=()=>!!(S.f.need&&S.f.need!=='none');
+const own=()=>['inhouse','acquire'].includes(S.f.route);
+const tagsOf=r=>typeof r.tags==='function'?r.tags():r.tags;
+const EX7={inhouse:`<h3>Exhibit 6 · Setting up a new unit: lessons from the ABC and IBM cases</h3><table><tr><th>Choice</th><th>What tends to work</th><th>Why</th></tr><tr><td>Structure</td><td>A separate unit with its own processes</td><td>Core routines and budgets starve new work</td></tr><tr><td>People</td><td>Startup hires plus trusted insiders</td><td>Fresh know-how plus the ability to get things done inside</td></tr><tr><td>Measures</td><td>Milestones, not volume and margin</td><td>Early work looks like failure on core KPIs</td></tr><tr><td>Sponsor</td><td>A very senior sponsor</td><td>Protection when results take time</td></tr></table>`,
+acquire:`<h3>Exhibit 6 · Integration choices after an acquisition (illustrative)</h3><table><tr><th>Choice</th><th>Know-how kept</th><th>Speed kept</th><th>Cost</th></tr><tr><td>Autonomous unit, founders on earn-out</td><td>High</td><td>High</td><td>Earn-out payments</td></tr><tr><td>Merge into TVS R&amp;D</td><td>Medium</td><td>Low</td><td>Founders may leave</td></tr><tr><td>Keep the IP, let founders go</td><td>Low: tacit know-how walks out</td><td>Low</td><td>None now, high later</td></tr></table>`};
 const STARTUPS=`<table><tr><th>Startup</th><th>What it does</th><th>What it needs</th><th>How it protects know-how</th></tr>
 <tr><td><b>Ultraviolette Automotive</b><br><span class="note">Bengaluru, set up end-2016</span></td><td>High-performance electric motorcycle; prototypes in testing</td><td>Money, manufacturing know-how, suppliers</td><td>Mostly trade secrets (battery pack & thermal design)</td></tr>
 <tr><td><b>VoltDock</b> <span class="note">(fictional)</span></td><td>Battery-swapping stations for city commuters</td><td>Locations and distribution reach</td><td>Business model, little hard tech</td></tr>
@@ -258,19 +264,19 @@ const ROUNDS=[
       {v:'tech',t:'“How might we fit a battery and motor into our existing motorcycle?”'},
       {v:'commute',t:'“How might we help daily commuters save money without worrying about charging?”'}]}],
     apply:(a,R)=>{
-      const i=S.ins,ps=a.ps;S.f.ps=ps;
+      const i=S.ins,ps=a.ps;S.f.ps=ps;S.f.prob={thrill:'performance',commute:'commuter',cheap:'commuter',tech:'none'}[ps];
       if(ps==='cheap'){S.f.need='none';R.d({CI:-6},'This starts from a competitor, not from a customer need.',T.dt)}
       if(ps==='tech'){S.f.need='none';R.d({CI:-8,TA:2},'Technology push: a solution looking for a problem.',T.dt)}
-      if(ps==='thrill'){ if(i.includes('thrill')){S.f.need='performance';R.d({CI:12,PL:4},'Customer-centred and backed by your field evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Sounds good, but none of your research supports it. That is an assumption.',T.dt)} }
+      if(ps==='thrill'){ if(i.includes('thrill')){S.f.need='performance';R.d({CI:12,PL:4},'Customer-centred and backed by your research evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Sounds good, but none of your research supports it. That is an assumption.',T.dt)} }
       if(ps==='commute'){ if(i.includes('price')&&(i.includes('charging')||i.includes('range'))){S.f.need='commuter';R.d({CI:12,PL:4},'Customer-centred and backed by your evidence.',T.dt)} else {S.f.need='none';R.d({CI:-5},'Your research does not support this framing yet.',T.dt)} }
     }}],
   events:[
     {t:'A national newspaper runs a story on India’s EV future',apply:R=>R.d({BC:4,PL:2},'Public interest rises; the board is more open to EV work.')},
-    {t:'A senior executive says “our customers don’t want EVs”',apply:R=>{ if(S.k.CI>=50)R.d({BC:3},'Your customer evidence wins the argument.',T.dt); else R.d({BC:-6},'With thin evidence you lose the argument in the meeting.',T.dt)}},
+    {t:'A senior executive says “our customers don’t want EVs”',apply:R=>{ if(evid())R.d({BC:3},'Your research-backed problem statement wins the argument.',T.dt); else R.d({BC:-6},'Your problem statement is not backed by your research, so you lose the argument.',T.dt)}},
     {t:'A quiet month: no surprises',apply:R=>R.d({},'Nothing unusual happened. Your plan holds.')}]
 },
 { m:[5,6], title:'Ideate & choose your route', tags:[T.lev,T.hack,T.modes,T.acq,T.teece],
-  memo:()=>`<p>You now have a problem to solve: <b>${{performance:'an exciting electric motorcycle for young performance riders',commuter:'low-cost, worry-free electric commuting',none:'still fuzzy, because your problem statement is weak'}[S.f.need]}</b>.</p>
+  memo:()=>`<p>Your team's problem: <b>${{performance:'an exciting electric motorcycle for young performance riders',commuter:'low-cost, worry-free electric commuting',none:'a technology idea rather than a customer problem'}[S.f.prob]}</b>${S.f.prob!=='none'&&!evid()?' (not yet backed by your research)':''}.</p>
 <p>TVS has what startups lack: factories, suppliers, a dealer network and cash (Teece would call these <i>complementary assets</i>). What TVS lacks is EV know-how and speed. Two choices now: how to generate ideas, and which route to take to build the capability.</p>
 <p>Remember: acquisitions usually carry a premium, and building in-house is slow when the know-how sits outside.</p>`,
   ex:()=>`<h3>Exhibit 4 · Startup shortlist</h3>${STARTUPS}
@@ -286,41 +292,45 @@ const ROUNDS=[
       {v:'internal',t:'Internal brainstorm with R&D',d:'Cheap and familiar; same people, same ideas.',cost:0.5},
       {v:'hack',t:'Open hackathon with students and startups',d:'More ideas and more variety, low cost.',cost:2},
       {v:'ai',t:'AI-assisted ideation',d:'Many ideas fast; they tend to look alike.',cost:0.5},
-      {v:'mix',t:'Hackathon for exploring, AI for screening',d:'Humans explore, AI sorts and scores.',cost:2.5}]},
+      {v:'mix',t:'Hackathon for exploring, AI for screening',d:'Humans explore, AI sorts and scores.',cost:2.5},
+      {v:'none',t:'No ideation exercise: go with the first idea',d:'Free, but you will have few options to choose from.'}]},
     {id:'route',type:'radio',label:'Which route will you take to build EV capability?',options:[
       {v:'inhouse',t:ROUTE_NAMES.inhouse,cost:20},{v:'accel',t:ROUTE_NAMES.accel,cost:6},
-      {v:'cvc',t:ROUTE_NAMES.cvc,d:'Terms are set next round.'},{v:'partner',t:ROUTE_NAMES.partner,cost:3},
+      {v:'cvc',t:ROUTE_NAMES.cvc,d:'Terms are set next round (at least ₹3.5 Cr).',need:3.5},{v:'partner',t:ROUTE_NAMES.partner,cost:3},
       {v:'acquire',t:ROUTE_NAMES.acquire,cost:45}]}],
     apply:(a,R)=>{
       S.f.idea=a.idea;
       ({internal:()=>R.d({PL:2},'Internal brainstorm: low volume and low variety.',T.lev),
         hack:()=>R.d({PL:9,BC:2},'Hackathon: more ideas, more variety, at low cost. It also shows the CEO why outside ideas matter.',T.hack),
         ai:()=>R.d({PL:6,CI:-2},'AI lifts volume and the average, but the ideas look alike: variety drops.',T.lev),
-        mix:()=>R.d({PL:10},'Best of both: humans explore early, AI screens later.',T.lev)})[a.idea]();
+        mix:()=>R.d({PL:10},'Best of both: humans explore early, AI screens later.',T.lev),
+        none:()=>R.d({PL:-4},'No ideation: with few options, you bet on the first idea.',T.lev)})[a.idea]();
       const r=a.route;S.f.route=r;
-      let fit={performance:{cvc:2,acquire:1,accel:1,partner:0,inhouse:-1},commuter:{inhouse:2,accel:2,partner:1,cvc:-1,acquire:-2},none:{accel:1,inhouse:0,partner:0,cvc:-1,acquire:-2}}[S.f.need][r];S.f.fit=fit;
+      let fit={performance:{cvc:2,acquire:2,partner:1,accel:1,inhouse:-1},commuter:{inhouse:2,accel:2,partner:1,cvc:-1,acquire:-1},none:{accel:1,inhouse:1,partner:0,cvc:0,acquire:0}}[S.f.prob][r];S.f.fit=fit;
       ({inhouse:()=>R.d({TA:5,BC:3},'In-house gives control, but EV know-how must be built from scratch.',T.modes),
         accel:()=>R.d({PL:12,ST:5,TA:4},'An accelerator opens a pipeline of startups at modest cost.',T.pnp),
         cvc:()=>R.d({TA:8,ST:5,PL:5},'A minority stake opens a window on new technology without buying the company.',T.cvc),
         partner:()=>R.d({TA:3,ST:8},'A partnership is quick and cheap, but little know-how flows to TVS.',T.shark),
         acquire:()=>R.d({TA:10,ST:-15,BC:-8},'Buying outright means paying a premium, and founders lose their independence.',T.acq)})[r]();
-      if(fit>=2)R.d({BC:5,CI:4},'This route fits the customer problem you defined.',T.dt);
-      else if(fit<0)R.d({BC:-6},'This route does not fit the problem you defined. The board notices the mismatch.',T.dt);
+      const FT={'performance|cvc':'Ultraviolette builds exactly the performance e-motorcycle your problem calls for.','performance|acquire':'Ultraviolette has the capability your problem calls for. The cost of buying it shows up in the premium and trust lines above.','commuter|inhouse':'TVS\'s scooter know-how and scale suit a low-cost commuter EV.','commuter|accel':'An accelerator can surface commuter-focused startups, such as battery swapping.','performance|inhouse':'TVS has no performance-EV know-how in-house, so building it from scratch is slow for this problem.','commuter|cvc':'Ultraviolette builds performance motorcycles, not low-cost commuter scooters.','commuter|acquire':'Ultraviolette builds performance motorcycles, not low-cost commuter scooters.'};
+      const ft=FT[S.f.prob+'|'+r];
+      if(fit>=2)R.d({BC:5,CI:4},ft||'This route gives you the capability your problem needs.',T.modes);
+      else if(fit<0)R.d({BC:-6},(ft||'This route does not give you the capability your problem needs.')+' The board notices the mismatch.',T.modes);
     }}],
   events:[
     {t:'Another large company approaches Ultraviolette',apply:R=>{S.f.rival=1; if(['cvc','acquire'].includes(S.f.route))R.d({ST:-4},'Founders now have alternatives, so their bargaining power rises.',T.shark); else R.d({},'You may lose first access to this startup.')}},
     {t:'A hackathon idea goes viral on social media',apply:R=>{ if(['hack','mix'].includes(S.f.idea))R.d({PL:5,BC:4},'Your hackathon pays off in buzz and fresh ideas.',T.hack); else R.d({},'It came from someone else\'s hackathon, not yours.')}},
     {t:'A key EV engineer leaves TVS for a startup',apply:R=>{ if(S.f.route==='inhouse')R.d({TA:-8},'Startups attract talent that a big company struggles to keep.',T.struct); else R.d({TA:-3},'A small loss of know-how.')}}]
 },
-{ m:[7,8], title:'Structure the deal', tags:[T.shark,T.cvc,T.struct,T.pnp,T.rel],
+{ m:[7,8], title:'Structure the deal', tags:()=>({cvc:[T.shark,T.cvc,T.teece],acquire:[T.acq,T.teece,T.struct],inhouse:[T.struct,T.modes],partner:[T.shark,T.rel,T.teece],accel:[T.pnp,T.absorb,T.modes]})[S&&S.f.route]||[T.shark,T.cvc,T.struct,T.pnp,T.rel],
   memo:()=>({cvc:`<p>The Ultraviolette founders are open to talking. They need money and, above all, help to <i>manufacture</i> a motorcycle. They also worry: big companies have a habit of learning a startup's secrets and then building the product themselves.</p><p>Set your term sheet. Every term changes what TVS learns <i>and</i> how safe the founders feel. If they say no, they may come back with a counter-offer.</p>`,
     acquire:`<p>The founders have agreed to sell, at a premium. Now you must decide how to integrate them. Much of Ultraviolette's know-how is <i>tacit</i>: it sits in the founders' heads, not in documents.</p>`,
     inhouse:`<p>The board has approved an in-house EV unit. How you set it up matters more than the money: new activities often look “primitive” next to a mature core business and get starved.</p>`,
     partner:`<p>You will work with a startup without taking equity. Choose your partner and the terms of the contract.</p>`,
     accel:`<p>Your accelerator cohort is ready. Corporates often move too slowly for startups; how you run the programme decides whether anything scales.</p>`}[S.f.route]),
-  ex:()=>`<h3>Exhibit 6 · Startup shortlist</h3>${STARTUPS}<h3>Exhibit 7 · What founders say they fear (illustrative interviews)</h3><table><tr><th>Term</th><th>Founder view</th></tr><tr><td>Exclusivity</td><td>“It locks us out of other investors and customers.”</td></tr><tr><td>Full technical access</td><td>“Our battery know-how is our only moat.”</td></tr><tr><td>Large stake / full board seat</td><td>“We lose control of our own company.”</td></tr><tr><td>Manufacturing support</td><td>“This is what we cannot get anywhere else.”</td></tr></table>`,
+  ex:()=>own()?EX7[S.f.route]:`<h3>Exhibit 6 · Startup shortlist</h3>${STARTUPS}<h3>Exhibit 7 · What founders say they fear (illustrative interviews)</h3><table><tr><th>Term</th><th>Founder view</th></tr><tr><td>Exclusivity</td><td>“It locks us out of other investors and customers.”</td></tr><tr><td>Full technical access</td><td>“Our battery know-how is our only moat.”</td></tr><tr><td>Large stake / full board seat</td><td>“We lose control of our own company.”</td></tr><tr><td>Manufacturing support</td><td>“This is what we cannot get anywhere else.”</td></tr></table>`,
   steps:[
-   {when:()=>S.f.route==='cvc',fields:()=>[
+   {when:()=>S.f.route==='cvc',selfCharge:true,fields:()=>[
      {id:'stake',type:'radio',label:'Stake',options:[{v:10,t:'10%',cost:3.5},{v:15,t:'15%',cost:5},{v:26,t:'26%',cost:9},{v:40,t:'40%',cost:15}]},
      {id:'board',type:'radio',label:'Board role',options:[{v:'none',t:'No board role'},{v:'obs',t:'Board observer',d:'Sees the board discussions, does not vote.'},{v:'seat',t:'Full board seat'}]},
      {id:'excl',type:'radio',label:'Exclusivity',options:[{v:'no',t:'No exclusivity'},{v:'yes',t:'Exclusive: no other corporate investors'}]},
@@ -331,12 +341,13 @@ const ROUNDS=[
       let p=.62; if(a.comm==='mfg')p+=.15; if(a.excl==='yes')p-=.25; if(a.info==='full')p-=.25; if(+a.stake===40)p-=.2; if(+a.stake===26)p-=.05; if(a.board==='seat')p-=.1; if(S.f.rival)p-=.1; if(S.k.ST>60)p+=.05;
       p=Math.max(.05,Math.min(.95,p)); const roll=S.rng();
       S.f.p=Math.round(p*100);
-      if(roll<p){R.d({},`The founders accept your term sheet (chance of acceptance was about ${S.f.p}%).`,T.shark);cvcTerms(a,R)}
-      else{S.f.rejected=1;R.d({cash:cost(a,ROUNDS[3].steps[0].fields()),ST:-6},`The founders reject your term sheet (chance of acceptance was about ${S.f.p}%). No money changes hands.`,T.shark)}
+      S.f.first=a;S.f.wasShark=a.excl==='yes'||a.info==='full'||a.board==='seat'||+a.stake===40;
+      if(roll<p){const c=cost(a,ROUNDS[3].steps[0].fields());R.d({cash:-c},`Spent ${cr(c)} on the stake and commercial support.`);R.d({},`The founders accept your term sheet (chance of acceptance was about ${S.f.p}%).`,T.shark);cvcTerms(a,R)}
+      else{S.f.rejected=1;S.f.cap={r:S.r,max:S.f.wasShark?1:2};R.d({ST:-8,BC:-3},`The founders reject your term sheet (chance of acceptance was about ${S.f.p}%).${S.f.wasShark?' Your terms looked predatory to them: they feared TVS would take control or copy their technology.':' The terms were fair, but they want more room.'} No money changes hands, and this stage is capped at ${S.f.wasShark?1:2} star${S.f.wasShark?'':'s'}.`,T.shark)}
     }},
    {when:()=>S.f.rejected,intro:()=>`<div class="ev"><b>Counter-offer from the founders</b><br>“We'd welcome TVS at 15%, with an observer seat, no exclusivity and standard reports, plus help with manufacturing. That's our best offer.”</div>`,
     fields:()=>[{id:'counter',type:'radio',label:'Your response',options:[{v:'accept',t:'Accept the counter-offer',cost:6},{v:'walk',t:'Walk away and sign a simple supply partnership instead',cost:3}]}],
-    apply:(a,R)=>{ if(a.counter==='accept'){R.d({ST:8},'Accepting their terms shows respect: tie-ups form when both sides find the deal acceptable.',T.shark);cvcTerms({stake:15,board:'obs',excl:'no',info:'std',comm:'mfg',obj:'str'},R)}
+    apply:(a,R)=>{ if(a.counter==='accept'){R.d({ST:S.f.wasShark?3:7},S.f.wasShark?'Accepting their terms repairs some trust, but the founders remember your first offer.':'Accepting their terms shows respect: tie-ups form when both sides find the deal acceptable.',T.shark);cvcTerms({stake:15,board:'obs',excl:'no',info:'std',comm:'mfg',obj:(S.f.first&&S.f.first.obj)||'str'},R)}
       else{S.f.route='partner';S.f.partner='uv';S.f.ip='keep';R.d({TA:-4,ST:-4},'You walked away. A supply contract keeps a link, but your window on the technology narrows.',T.cvc)} }},
    {when:()=>S.f.route==='acquire',fields:()=>[{id:'integ',type:'radio',label:'How will you integrate Ultraviolette?',options:[
       {v:'auto',t:'Keep it autonomous, founders on a 3-year earn-out',cost:5},{v:'merge',t:'Merge the team into TVS R&D'},{v:'letgo',t:'Keep the IP, let the founders go'}]}],
@@ -360,7 +371,7 @@ const ROUNDS=[
      {id:'scope',type:'radio',label:'Scope of the contract',options:[{v:'eng',t:'Joint engineering services',cost:1},{v:'sup',t:'Supply agreement'},{v:'mkt',t:'Co-marketing through TVS dealers'}]},
      {id:'ip',type:'radio',label:'Who owns new IP?',options:[{v:'keep',t:'The startup keeps its IP'},{v:'joint',t:'Jointly owned'},{v:'tvs',t:'TVS owns all new IP'}]}],
     apply:(a,R)=>{ S.f.partner=a.who;S.f.ip=a.ip;
-      const fitp={performance:'uv',commuter:'volt'}[S.f.need];
+      const fitp={performance:'uv',commuter:'volt'}[S.f.prob];
       if(fitp===a.who)R.d({CI:4,BC:3},'The partner fits the customer problem you defined.',T.dt); else if(fitp)R.d({BC:-4},'This partner does not fit the problem you defined.',T.dt);
       if(a.who==='volt'&&a.scope==='mkt')R.d({PL:6,ST:4},'Market access is all VoltDock needs. A non-equity deal gives it without dilution.',T.shark);
       if(a.scope==='eng')R.d({TA:6},'Joint engineering lets know-how flow both ways.',T.rel);
@@ -374,32 +385,33 @@ const ROUNDS=[
      {id:'pilots',type:'check',max:2,label:'Pick 2 startups to pilot with',options:[{v:'uv',t:'Ultraviolette'},{v:'volt',t:'VoltDock (fictional)'},{v:'torq',t:'Torqline Drives (fictional)'},{v:'ride',t:'RideGrid (fictional)'}]}],
     apply:(a,R)=>{ S.f.pilots=a.pilots||[];
       if(a.focus==='ev')R.d({TA:5},'A focused cohort builds deeper know-how.',T.pnp); else R.d({PL:6},'A broad cohort widens the pipeline.',T.pnp);
-      if(a.champ==='yes')R.d({TA:6},'A business-unit champion carries learning back into the core.',T.cvc); else R.d({TA:-3},'Without a champion, pilots stay outside the business.',T.cvc);
+      if(a.champ==='yes')R.d({TA:6},'A business-unit champion carries learning back into the core.',T.absorb); else R.d({TA:-3},'Without a champion, pilots stay outside the business.',T.absorb);
       if(a.fast==='yes')R.d({ST:8,PL:4},'Speed matters most to startups. Fast pilots earn their trust.',T.pnp); else R.d({ST:-6},'Slow procurement frustrates the startups.',T.pnp);
-      const fitp={performance:'uv',commuter:'volt'}[S.f.need];
+      const fitp={performance:'uv',commuter:'volt'}[S.f.prob];
       if(fitp&&S.f.pilots.includes(fitp))R.d({CI:4},'Your pilots match the customer problem you defined.',T.dt)}}],
   events:[
     {t:'A venture capital fund wants to co-invest in Ultraviolette',apply:R=>{ if(S.f.route==='cvc'&&S.f.terms)R.d({ST:5},'A VC alongside TVS reassures the founders that they won\'t be swallowed.',T.shark); else R.d({},'Outside money is flowing into EV startups.')}},
     {t:'Petrol two-wheeler sales dip; the CFO asks for cuts',apply:R=>{ if(S.f.stance==='big')R.d({BC:-8,cash:-3},'Your big upfront bet is now under fire.',T.surv); else R.d({BC:-3},'Some pressure, but your modest spend protects you.',T.surv)}},
     {t:'EV prototypes draw big crowds at a national auto show',apply:R=>R.d({BC:4,PL:3},'Excitement around EVs is rising.')}]
 },
-{ m:[9,10], title:'Prototype, test & learn', tags:[T.test,T.cvc,T.rel,T.dt],
+{ m:[9,10], title:'Prototype, test & learn', tags:()=>!S||!S.f.route?[T.test,T.absorb,T.rel,T.dt]:own()?[T.test,T.struct,T.dt]:S.f.route==='accel'?[T.test,T.absorb,T.pnp,T.dt]:[T.test,T.absorb,T.rel,T.dt],
   memo:()=>`<p>The work is moving. You now need to make sure that learning actually reaches TVS, and to test with real riders before making big promises.</p>
-<p>Research on corporate venturing shows that value comes only when the investor builds mechanisms to absorb what the startup learns. Equally, a big launch without testing can backfire.</p>`,
+${{cvc:'<p>Research on corporate venturing (Dushnitsky & Lenox) shows that an investor gains only when it builds ways to absorb what the startup learns. Owning shares is not enough.</p>',partner:'<p>A contract alone moves little know-how. Partners gain when they build routines for sharing knowledge and working side by side.</p>',accel:'<p>Your pilots are running. What they teach reaches the two-wheeler business only if someone carries it across.</p>',inhouse:'<p>Your EV unit is building prototypes. The risk now is that what it learns stays inside the unit and never reaches the core business, or that the core\'s routines slow it down.</p>',acquire:`<p>Ultraviolette is now part of TVS${S.f.left?', but its founders have gone':''}. The risk is that integration smothers the startup\'s speed, or that its know-how never spreads into the wider business.</p>`}[S.f.route]}<p>Equally, a big launch without testing can backfire.</p>`,
   ex:()=>`<h3>Exhibit 8 · Ways to capture learning</h3><table><tr><th>Mechanism</th><th>What it does</th></tr><tr><td>Business-unit liaison</td><td>One person who carries insights back into TVS's core teams</td></tr><tr><td>Joint engineering team</td><td>Engineers work side by side; tacit know-how flows</td></tr><tr><td>Quarterly tech reviews</td><td>Regular, structured updates</td></tr><tr><td>Rider co-creation rides</td><td>Riders shape the product before launch</td></tr></table>`,
   steps:[{fields:()=>[
     {id:'mech',type:'check',max:4,label:'Which learning mechanisms will you set up? Pick any.',options:[
-      {v:'liaison',t:'Business-unit liaison',cost:0.5},{v:'joint',t:'Joint engineering team / secondments',cost:1.5},{v:'review',t:'Quarterly tech reviews',cost:0.2},{v:'cocreate',t:'Rider co-creation rides',cost:1}]},
+      {v:'liaison',t:own()?'Liaison between the EV unit and the core business':'Business-unit liaison',cost:0.5},{v:'joint',t:own()?'Rotate core engineers through the EV unit':'Joint engineering team / secondments',cost:1.5},{v:'review',t:own()?'Quarterly tech reviews with core R&D':'Quarterly tech reviews',cost:0.2},{v:'cocreate',t:'Rider co-creation rides',cost:1}]},
     {id:'test',type:'radio',label:'How will you test the product idea?',options:[
       {v:'bang',t:'Big reveal at a national auto show, no rider tests',cost:3},{v:'trials',t:'Repeated small rider trials',cost:1.5},{v:'wait',t:'Wait until the product is perfect'}]},
     {id:'ai',type:'radio',label:'Use AI to analyse trial and feedback data?',options:[{v:'yes',t:'Yes',cost:0.3},{v:'no',t:'No'}]}],
     apply:(a,R)=>{
       const m=a.mech||[];const fin=S.f.obj==='fin';S.f.mech=m;S.f.test=a.test;
-      if(m.includes('liaison'))R.d({TA:fin?2:7},fin?'A liaison helps a little, but a purely financial objective means nobody acts on the insights.':'The liaison turns startup learning into TVS decisions.',T.cvc);
-      if(m.includes('joint'))R.d({TA:8,ST:['cvc','partner'].includes(S.f.route)?3:0},'Side-by-side work moves tacit know-how.',T.rel);
-      if(m.includes('review'))R.d({TA:3},'Regular reviews keep everyone aligned.',T.rel);
+      const o=own();
+      if(m.includes('liaison')){ if(o)R.d({TA:6},'The liaison carries the EV unit\'s learning into the core business.',T.struct); else R.d({TA:fin?2:7},fin?'A liaison helps a little, but a purely financial objective means nobody acts on the insights.':'The liaison turns startup learning into TVS decisions.',S.f.route==='cvc'?T.cvc:T.absorb)}
+      if(m.includes('joint')){ if(o)R.d({TA:8},'Rotating engineers spreads EV know-how into the core.',T.struct); else R.d({TA:8,ST:['cvc','partner'].includes(S.f.route)?3:0},'Side-by-side work moves tacit know-how between the two teams.',T.rel)}
+      if(m.includes('review'))R.d({TA:3},o?'Regular reviews keep the unit and the core aligned.':'Regular reviews keep both sides aligned.',o?T.struct:T.rel);
       if(m.includes('cocreate'))R.d({CI:8},'Riders help shape the product before launch.',T.dt);
-      if(!m.length)R.d({TA:-6},'No mechanisms: whatever is learned stays outside TVS.',T.cvc);
+      if(!m.length)R.d({TA:-6},o?'No mechanisms: what the unit learns stays inside the unit.':'No mechanisms: whatever is learned stays outside TVS.',o?T.struct:T.absorb);
       if(a.test==='bang'){ if(S.rng()<.5)R.d({BC:10,PL:5},'The reveal is a hit. You got lucky this time.',T.test); else R.d({BC:-14,CI:-5},'Riders spot problems on stage. An untested launch backfires.',T.test)}
       if(a.test==='trials')R.d({CI:10,PL:5},'Repeated small tests cut uncertainty step by step.',T.test);
       if(a.test==='wait')R.d({PL:-8,TA:-3},'Waiting for perfect lets rivals learn faster.',T.test);
@@ -407,14 +419,15 @@ const ROUNDS=[
       if(['cvc','partner'].includes(S.f.route)){ const t=S.f.terms||{};
         const sharky=t.info==='full'||t.board==='seat'||t.excl==='yes'||S.f.ip==='tvs';S.f.shark=sharky;
         if(sharky)R.d({ST:-12,TA:-5},'Trust check: the founders fear TVS will copy their battery design, so they start hiding details.',T.shark);
+        else if(S.f.wasShark)R.d({ST:-3},'Trust check: the founders remember your first offer, so they share only what the contract requires.',T.shark);
         else R.d({ST:5,TA:5},'Trust check: the founders feel safe, so they share more than the contract requires.',T.rel)}
     }}],
   events:[
     {t:'A global battery-cell shortage pushes prices up',apply:R=>{ const cover=S.f.battery||(S.f.terms&&S.f.terms.comm==='mfg'); R.d({cash:cover?-1.5:-3},cover?'Costs rise, but your battery know-how and supplier links halve the damage.':'Costs rise, and you have no supplier links to soften the blow.',T.teece)}},
-    {t:'A rival tries to poach the startup\'s lead engineer',apply:R=>{ if(S.f.route==='inhouse'||S.f.route==='acquire'&&S.f.left)R.d({TA:-4},'Your own EV engineers are targeted too.'); else if(S.k.ST>=60)R.d({ST:3},'Strong trust: the team stays committed.',T.rel); else R.d({TA:-8},'Weak trust: the engineer leaves, and know-how goes with them.',T.rel)}},
+    {t:'A rival tries to poach a key EV engineer',apply:R=>{ if(S.f.route==='acquire'&&!S.f.left&&S.f.integ==='auto')R.d({ST:2},'The earn-out keeps the founding team in place.',T.struct); else if(own())R.d({TA:-5},'A rival poaches one of your EV engineers.',T.struct); else if(S.k.ST>=60)R.d({ST:3},'Strong trust: the team stays committed.',T.rel); else R.d({TA:-8},'Weak trust: the engineer leaves, and know-how goes with them.',T.rel)}},
     {t:'Government announces fresh EV incentives',apply:R=>R.d({PL:5,BC:5},`${S.f.policy?'Your policy tracking had prepared you: ':''}EV demand outlook improves.`,T.vuca)}]
 },
-{ m:[11,12], title:'Board review & the next round', tags:[T.surv,T.cvc,T.shark,T.rel],
+{ m:[11,12], title:'Board review & the next round', tags:()=>!S||!S.f.route?[T.surv,T.cvc,T.shark,T.rel]:({cvc:[T.surv,T.cvc,T.shark,T.rel],partner:[T.surv,T.rel,T.shark],accel:[T.surv,T.pnp,T.rel]})[S.f.route]||[T.surv,T.struct,T.pro],
   memo:()=>({cvc:`<p>Ultraviolette is raising its next round to finish the motorcycle. The founders ask whether TVS will invest more. At the same time, the board review is next week: you must present a clear story.</p>`,
     acquire:`<p>Your acquired unit needs another ₹15 Cr to reach production. The board review is next week.</p>`,
     inhouse:`<p>Your EV unit wants ₹15 Cr to build a pilot production line. The board review is next week.</p>`,
@@ -437,7 +450,7 @@ const ROUNDS=[
         ctrl:()=>R.d({ST:-18,TA:6,BC:-4},'Seeking control too early: the founders feel swallowed.',T.shark),
         vc:()=>R.d({ST:5,TA:-3,BC:2},'A VC lead protects the founders, but your window on the technology narrows.',T.shark),
         exit:()=>R.d({TA:-15,ST:-10,BC:-3},'A quick financial gain, but you lose the strategic window. Financial CVC rarely creates value.',T.cvc),
-        full:()=>R.d({PL:8,BC:S.k.CI>=55?3:-6},S.k.CI>=55?'Strong customer evidence justifies full funding.':'Full funding without strong customer evidence worries the board.',T.surv),
+        full:()=>{const ok=evid()&&S.f.test==='trials';R.d({PL:8,BC:ok?3:-6},ok?'Customer evidence plus rider-test results justify full funding.':evid()?'Your problem is well defined, but without rider-test results full funding worries the board.':'Full funding without customer evidence worries the board.',T.surv)},
         mile:()=>R.d({PL:5,BC:5},'Milestone funding balances growth and survival.',T.surv),
         stop:()=>R.d({PL:-15,TA:-10,BC:-2},'Stopping now throws away a year of learning.',T.pro),
         stake:()=>R.d({TA:6,ST:4},'A stake after a working pilot: you bought in once the technology had proven itself.',T.shark),
@@ -445,11 +458,11 @@ const ROUNDS=[
         contract:()=>R.d({ST:3,PL:3},'Contracts reward the startups without taking equity.',T.pnp),
         end:()=>R.d({PL:-10,ST:-8},'Ending now wastes the trust you built.',T.rel)};
       E[a.next]();
-      if(a.story==='surv')R.d({BC:6},'The board trusts a leader who protects the core while building the future.',T.surv);
-      else{ if(S.k.CI>=60&&S.k.TA>=50)R.d({BC:4,PL:4},'Bold, but your evidence backs it up.',T.surv); else R.d({BC:-10},'Asking for ₹100 Cr without enough evidence: growth at the cost of survival.',T.surv)}
+      if(a.story==='surv'){ if(S.f.over||S.cash<0)R.d({BC:-4},'You overspent the budget, so the board does not believe the "survival first" story.',T.surv); else R.d({BC:6},'The board trusts a leader who protects the core while building the future.',T.surv)}
+      else{ if(!S.f.over&&evid()&&S.f.test==='trials'&&S.k.TA>=50)R.d({BC:4,PL:4},'Bold, but your customer evidence, rider tests and know-how back it up.',T.surv); else R.d({BC:-10},'Asking for ₹100 Cr before you have customer evidence, rider tests and enough know-how: growth at the cost of survival.',T.surv)}
     }}],
   events:[
-    {t:'A funding winter hits Indian startups',apply:R=>{ if(['pro','mile','full','stake','renew','contract'].includes(S.f.next))R.d({ST:8},'You stood by your partners in a hard time. They will remember it.',T.rel); else R.d({ST:-6,TA:-4},'Your partners struggle, and you are not there.',T.rel)}},
+    {t:'A funding winter hits Indian startups',apply:R=>{ if(own()){ if(['full','mile'].includes(S.f.next))R.d({PL:4,TA:3},'While startups struggle, your funded EV unit keeps moving and can hire talent they let go.',T.pro); else R.d({PL:-3},'You shut down just as the field thins out: a missed chance to move ahead.',T.pro)} else if(['pro','mile','full','stake','renew','contract'].includes(S.f.next))R.d({ST:8},'You stood by your partners in a hard time. They will remember it.',T.rel); else R.d({ST:-6,TA:-4},'Your partners struggle, and you are not there.',T.rel)}},
     {t:'Strong festive-season sales of petrol bikes',apply:R=>R.d({BC:5},'The healthy core gives the board room to back innovation.',T.surv)},
     {t:'A rival launches its electric two-wheeler first',apply:R=>{ if(S.k.PL>=55)R.d({BC:2},'Your pipeline means you can respond quickly.',T.pro); else R.d({BC:-6,PL:-3},'You have little ready to answer with.',T.pro)}}]
 }];
@@ -483,7 +496,7 @@ const BADGES=[
  {id:'field',n:'Field explorer',d:'Did real field research',ok:()=>(S.f.meth||[]).some(m=>m==='ride'||m==='dealer')},
  {id:'evid',n:'Evidence-based',d:'Problem statement backed by research',ok:()=>S.f.need&&S.f.need!=='none'},
  {id:'fit',n:'Right route',d:'Route fits the customer problem',ok:()=>S.f.fit>=2},
- {id:'shark',n:'Not a shark',d:'Founders felt safe with TVS',ok:()=>S.f.shark===false},
+ {id:'shark',n:'Not a shark',d:'Fair terms from the first offer; founders felt safe',ok:()=>S.f.shark===false&&!S.f.wasShark},
  {id:'window',n:'Window builder',d:'2+ learning mechanisms, not a pure financial bet',ok:()=>(S.f.mech||[]).length>=2&&S.f.obj!=='fin'},
  {id:'lean',n:'Lean tester',d:'Tested with small rider trials',ok:()=>S.f.test==='trials'},
  {id:'loyal',n:'Stood by them',d:'Kept backing the work in Round 6',ok:()=>['pro','mile','stake','contract','renew','full'].includes(S.f.next)},
@@ -519,10 +532,12 @@ const netK=o=>Object.keys(KN).reduce((a,k)=>a+o[k],0);
 function submit(){
   const st=curStep(),fields=st.fields(),a=readForm(fields);
   for(const f of fields){ if(f.type==='radio'&&a[f.id]==null){view.err='Please answer: '+f.label;return draw()} if(f.type==='check'&&a[f.id].length>f.max){view.err=`Pick at most ${f.max} for: ${f.label}`;return draw()} if(f.id==='pilots'&&a.pilots.length!==2){view.err='Pick exactly 2 startups to pilot with.';return draw()} }
+  const c0=cost(a,fields),usedFb=fields.some(f=>{const v=fallbackV(f);return v!=null&&String(a[f.id])===String(v)});
+  if(c0>0&&(frozen()||c0>S.cash+1e-9)&&!usedFb){view.err=frozen()?'Spending is frozen by the CFO: choose only free options.':`Not enough cash: these choices cost ${cr(c0)} but you have ${cr(S.cash)}. Drop something.`;return draw()}
   view.err='';
   if(!S.res)S.res={col:Collector(),before:{...S.k,cash:S.cash}};
   const col=S.res.col,c=cost(a,fields);
-  if(c)col.d({cash:-c},c>0?`Spent ${cr(c)} on this round's choices.`:`Received ${cr(-c)} from selling the stake.`);
+  if(c&&!st.selfCharge)col.d({cash:-c},c>0?`Spent ${cr(c)} on this round's choices.`:`Received ${cr(-c)} from selling the stake.`);
   S.log.push({r:S.r+1,label:fields.map(f=>{const sel=f.type==='check'?a[f.id]:[a[f.id]];return f.label.replace(/\?.*$/,'?')+' → '+(sel.map(x=>{const o=f.options.find(o=>String(o.v)===String(x));return o?o.t.replace(/[“”]/g,''):x}).join('; ')||'none')})});
   st.apply.call(st,a,col);
   const nx=nextStepIdx(S.step+1);
@@ -532,9 +547,9 @@ function submit(){
   const ev=R().events[Math.floor(S.rng()*R().events.length)];
   res.ev=ev.t;const evCol=Collector();ev.apply(evCol);res.evItems=evCol.items;
   const noise={};for(const k in S.k){const b=S.k[k],d=Math.round((S.rng()-.5)*4);S.k[k]=clamp(b+d);noise[k]=S.k[k]-b}res.noise=noise;
-  if(S.cash<0&&!S.f.over){S.f.over=1;col.d({BC:-20},'You overspent the budget. The CFO freezes all new spending.',T.surv)}
+  if(S.cash<0&&!S.f.over){S.f.over=1;col.d({BC:-20},'Cash has gone below zero. The CFO freezes all new spending for the rest of the year.',T.surv)}
   if(S.k.BC<20)S.ended='fired';
-  const n=netK(sumK(col.items));let st2=n>=18?3:n>=8?2:n>=1?1:0;if(S.hint[S.r])st2=Math.min(st2,2);S.stars[S.r]=st2;res.net=n;
+  const n=netK(sumK(col.items));let st2=n>=18?3:n>=8?2:n>=1?1:0;if(S.hint[S.r])st2=Math.min(st2,2);if(S.cash<0)st2=Math.min(st2,1);if(S.f.cap&&S.f.cap.r===S.r)st2=Math.min(st2,S.f.cap.max);S.stars[S.r]=st2;res.net=n;
   res.newB=[];for(const b of BADGES){if(!S.badges[b.id]&&b.id!=='surv'&&b.ok()){S.badges[b.id]=S.r+1;res.newB.push(b)}}
   S.hist.push({lab:'R'+(S.r+1),...S.k,cash:S.cash,sc:score()});
   S.reports[S.r]={...res,after:{...S.k,cash:S.cash},title:R().title};
@@ -586,7 +601,13 @@ const starsHTML=n=>`<span class="stars" aria-label="${n} of 3 stars">${'★'.rep
 const medal=(b,on)=>`<svg class="medal" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2 l6 12 M28 2 l-6 12" stroke="${on?'var(--uv2)':'var(--mute)'}" stroke-width="4"/><circle cx="20" cy="25" r="13" fill="${on?'var(--gold)':'var(--soft)'}" stroke="${on?'var(--uv)':'var(--line)'}" stroke-width="2"/><text x="20" y="30" font-size="13" font-weight="800" text-anchor="middle" fill="#101828" font-family="IBM Plex Sans">${b.n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}</text></svg>`;
 const badgeGrid=(all)=>`<div class="badges">${BADGES.map(b=>{const on=S&&S.badges[b.id];return (all||on)?`<div class="badge ${on?'':'off'}">${medal(b,on)}<span><b>${esc(b.n)}</b>${esc(b.d)}</span></div>`:''}).join('')}</div>`;
 function deltaChips(d){return `<span class="dl">${Object.entries(d).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'up':'dn'}">${k==='cash'?'Cash '+(v>0?'+':'−')+cr(Math.abs(v)):SH[k]+' '+(v>0?'+':'')+v}</span>`).join('')}</span>`}
-function fieldHTML(f){return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(o=>`<label class="opt"><input type="${f.type==='check'?'checkbox':'radio'}" name="${f.id}" value="${esc(o.v)}"><span><b>${esc(o.t)}</b>${o.d?`<span class="d">${esc(o.d)}</span>`:''}</span>${o.cost?`<span class="cost">${o.cost<0?'+'+cr(-o.cost):cr(o.cost)}</span>`:''}</label>`).join('')}</fieldset>`}
+const frozen=()=>!!(S&&(S.f.over||S.cash<0));
+const needOf=o=>Math.max(o.cost||0,o.need||0);
+function optOK(o){const n=needOf(o);return n<=0||(!frozen()&&n<=S.cash+1e-9)}
+function fallbackV(f){if(!S||f.type!=='radio'||f.options.some(optOK))return null;return f.options.slice().sort((a,b)=>needOf(a)-needOf(b))[0].v}
+function fieldHTML(f){const fb=fallbackV(f);return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(o=>{const isFb=fb!=null&&String(o.v)===String(fb),ok=!S||optOK(o)||isFb;
+ const why=!ok?(frozen()?'Spending is frozen by the CFO':`Needs ${cr(needOf(o))}; you have ${cr(S.cash)}`):isFb?'Emergency approval: no affordable option, so this will overspend':'';
+ return `<label class="opt${ok?'':' off'}"><input type="${f.type==='check'?'checkbox':'radio'}" name="${f.id}" value="${esc(o.v)}" ${ok?'':'disabled'}><span><b>${esc(o.t)}</b>${o.d?`<span class="d">${esc(o.d)}</span>`:''}${why?`<span class="d warn">${why}</span>`:''}</span>${o.cost?`<span class="cost">${o.cost<0?'+'+cr(-o.cost):cr(o.cost)}</span>`:''}</label>`}).join('')}</fieldset>`}
 const conceptCards=()=>`<div class="grid2">${CONCEPTS.map(c=>`<div class="card cc"><div class="kicker">${esc(c.s)}</div><h3>${esc(c.t)}</h3>${c.svg}<p>${esc(c.p)}</p><div class="use">Used in ${esc(c.use)}</div></div>`).join('')}</div>`;
 
 /* ---------- onboarding ---------- */
@@ -612,7 +633,7 @@ function caseView(){return `<div class="hero"><div><div class="kicker">Case · 2
  <h3>Exhibit C · Ultraviolette Automotive in 2017</h3><table class="stack"><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Founded</td><td>End of 2016, Bengaluru</td></tr><tr><td>Product</td><td>High-performance electric motorcycle, prototypes in testing</td></tr><tr><td>Needs</td><td>Capital, manufacturing know-how, suppliers</td></tr><tr><td>Main asset</td><td>Battery-pack and motorcycle engineering know-how (mostly trade secrets)</td></tr></tbody></table>
  <p class="src">Source: <a href="https://www.autocarpro.in/news-national/exclusive-tvs-motor-buys-stake-ev-start-27392">Autocar Professional, Dec 2017</a>. What happened next is revealed in the debrief.</p>${obNext('Next: key concepts')}</div>`}
 function howView(){return `<div class="card"><h2>How to play</h2><p>The game runs for 12 months in 6 stages. In each stage you read a memo and exhibits, make decisions, and then see a results report showing exactly how each choice moved your scores.</p>
- <table class="stack"><thead><tr><th>Stage</th><th>Months</th><th>You decide</th><th>Concepts tested</th></tr></thead><tbody>${ROUNDS.map((r,i)=>`<tr><td><b>${i+1}. ${STAGES[i]}</b></td><td>${MONTHS[r.m[0]-1]}–${MONTHS[r.m[1]-1]}</td><td>${['Where to scan; what stance to take','Research methods; problem statement','How to get ideas; which route to take','Deal terms or set-up of your route','Learning mechanisms; how to test','Next funding step; your story to the board'][i]}</td><td>${r.tags.map(t=>t.split(' · ')[0]).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+ <table class="stack"><thead><tr><th>Stage</th><th>Months</th><th>You decide</th><th>Concepts tested</th></tr></thead><tbody>${ROUNDS.map((r,i)=>`<tr><td><b>${i+1}. ${STAGES[i]}</b></td><td>${MONTHS[r.m[0]-1]}–${MONTHS[r.m[1]-1]}</td><td>${['Where to scan; what stance to take','Research methods; problem statement','How to get ideas; which route to take','Deal terms or set-up of your route','Learning mechanisms; how to test','Next funding step; your story to the board'][i]}</td><td>${tagsOf(r).map(t=>t.split(' · ')[0]).join(', ')}</td></tr>`).join('')}</tbody></table></div>
  <div class="card"><h3>Your five scores</h3><table class="stack"><thead><tr><th>Score</th><th>What it means</th><th>Goes up when you…</th><th>Goes down when you…</th></tr></thead><tbody>
  <tr><td><span class="sw" style="background:var(--s1)"></span> Customer insight</td><td>How well you understand EV riders</td><td>do field research, test with riders</td><td>skip customers, assume</td></tr>
  <tr><td><span class="sw" style="background:var(--s2)"></span> Technology access</td><td>How much EV know-how reaches TVS</td><td>invest strategically, build learning links</td><td>stay passive, chase only returns</td></tr>
@@ -663,7 +684,7 @@ function chartsView(){
 }
 function gameView(){
   const rd=R(),st=curStep();
-  const head=`<div class="kicker">Stage ${S.r+1} of 6 · Months ${rd.m[0]}–${rd.m[1]} (${MONTHS[rd.m[0]-1]} – ${MONTHS[rd.m[1]-1]})</div><h2>${rd.title}</h2><div class="chips">${rd.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  const head=`<div class="kicker">Stage ${S.r+1} of 6 · Months ${rd.m[0]}–${rd.m[1]} (${MONTHS[rd.m[0]-1]} – ${MONTHS[rd.m[1]-1]})</div><h2>${rd.title}</h2><div class="chips">${tagsOf(rd).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
   if(view.tab==='res')return head+reportHTML(S.reports[S.r],S.r,true);
   const tabs=`<div class="tabs" role="tablist">${[['dash','Dashboard'],['charts','Charts'],['memo','Case memo'],['ex','Exhibits'],['dec','Decisions'],['rep','Reports'],['con','Concepts']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${view.tab===k}">${l}${k==='dec'?'<span class="dot"></span>':''}</button>`).join('')}</div>`;
   let b='';
@@ -683,7 +704,7 @@ function endView(){
   const good=S.lessons.filter(l=>l.tone>0),bad=S.lessons.filter(l=>l.tone<0);
   const byTag=arr=>{const m={};arr.forEach(l=>{(m[l.tag]=m[l.tag]||[]).push(l)});return Object.entries(m)};
   const logTxt=`MBA Simulator (CEI) · scenario code ${S.seed}\nRoute: ${ROUTE_NAMES[S.f.route]||'not reached'} · Score ${s} (${g}) · Stars ${tot}/18 · Badges ${Object.keys(S.badges).length}/10\n\n`+S.log.map(l=>`Stage ${l.r}: ${l.label.join(' | ')}`).join('\n')+`\n\nFinal: `+Object.keys(KN).map(k=>`${KN[k]} ${S.k[k]}`).join(', ')+`, Cash ${cr(S.cash)}`;
-  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of 10 badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'never clearly defined'}[S.f.need]||'not reached')}</p></div></div>
+  return `<div class="hero" style="grid-template-columns:auto minmax(0,1fr)"><div class="grade">${g}</div><div><div class="kicker">${S.ended==='fired'?'Replaced by the board':'Year complete'} · Scenario ${S.seed}</div><h2 style="color:#fff">${gl}: score ${s} / 100</h2><p>${tot} of 18 stars · ${Object.keys(S.badges).length} of 10 badges · Route: ${esc(ROUTE_NAMES[S.f.route]||'not reached')} · Problem focus: ${esc(({performance:'thrilling electric motorcycles for young riders',commuter:'low-cost, worry-free commuting',none:'a technology idea, not a customer problem'}[S.f.prob]||'not reached')+(S.f.prob&&S.f.prob!=='none'?(evid()?' (evidence-backed)':' (not backed by research)'):''))}</p></div></div>
   <div class="card"><h3>Projected final score, stage by stage</h3><div class="fig sm" data-chart="score"></div></div><div class="card"><h3>Your year in one chart</h3><div class="legend">${Object.keys(KN).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')}</div><div class="fig" data-chart="kpi"></div></div>
   <div class="card"><h3>Stage by stage</h3><table class="stack"><thead><tr><th>Stage</th><th>Stars</th><th class="n">Net from decisions</th><th class="n">Spend</th></tr></thead><tbody>${S.reports.map((rp,i)=>`<tr><td>${i+1}. ${STAGES[i]}</td><td>${starsHTML(S.stars[i])}</td><td class="n">${rp.net>0?'+':''}${rp.net}</td><td class="n">${cr(S.spend[i]||0)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h3>Badges</h3>${badgeGrid(true)}</div>
@@ -727,7 +748,7 @@ function bind(){
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=e=>{e.preventDefault();view.tab=b.dataset.tab;view.err='';draw()});
   const form=q('form');
   if(form){form.onsubmit=e=>{e.preventDefault();submit()};
-    const upd=()=>{const f=curStep().fields(),c=cost(readForm(f),f);q('spend').textContent=`This step costs ${cr(c)} · Cash after: ${cr(S.cash-c)}`};
+    const upd=()=>{const f=curStep().fields(),c=cost(readForm(f),f);const sp=q('spend');sp.textContent=`This step costs ${cr(c)} · Cash after: ${cr(S.cash-c)}${c>0&&(frozen()||c>S.cash+1e-9)?' · over budget':''}`;sp.classList.toggle('warn',c>0&&(frozen()||c>S.cash+1e-9))};
     form.addEventListener('change',upd);upd();
     const hb=q('hintbtn');if(hb&&!S.hint[S.r])hb.onclick=e=>{e.preventDefault();const keep=readForm(curStep().fields());S.hint[S.r]=1;draw();
       for(const k in keep){const v=keep[k];(Array.isArray(v)?v:[v]).forEach(x=>{const el=document.querySelector(`#form input[name="${k}"][value="${CSS.escape(String(x))}"]`);if(el)el.checked=true})}form.dispatchEvent(new Event('change'))}}
