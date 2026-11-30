@@ -4,6 +4,10 @@ A single-player, browser-based classroom simulation for the CEI 2026 course (Opt
 
 **Play time:** 20–30 minutes · **Players:** 1 · **Login:** none · **Install:** none
 
+## Access
+
+The game opens behind a simple login screen so the link can be shared only when the team is ready (credentials are shared by the team, not published here). It is a static, browser-side check meant to keep casual visitors out; it is not real security.
+
 ## Before you play
 
 Three short steps (about 5 minutes): **The case** (brief plus Exhibits A–C on TVS, the Indian two-wheeler market and Ultraviolette), **Key concepts** (10 illustrated concept cards from the readings and sessions), and **How to play** (stages, scores, stars, 9 badges), which ends with the scenario code and the **Start the simulation** button.

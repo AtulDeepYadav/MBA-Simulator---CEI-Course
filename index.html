@@ -138,6 +138,19 @@ details summary{cursor:pointer;font-weight:600;padding:8px 0}
 .spend .tr{height:12px;background:var(--bg2);border-radius:3px}.spend i{display:block;height:100%;background:var(--acc);border-radius:3px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
+body.locked .top,body.locked .wrap,body.locked #bg3d,body.locked #fx3d{display:none}
+#gate{display:none;min-height:100vh;place-items:center;padding:24px;background:var(--bg)}
+body.locked #gate{display:grid}
+.gbox{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgb(16 24 40/.10);overflow:hidden}
+.ghead{background:var(--head);color:#fff;padding:22px 26px}.ghead b{display:block;font-size:20px}.ghead span{font-size:13px;color:#9fb0c8}
+.gform{padding:24px 26px;display:grid;gap:14px}
+.gform label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.gform input{padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
+.gform input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.gerr{color:var(--neg);font-size:14px;min-height:20px;margin:0}
+.lo{display:inline-flex;align-items:center;background:transparent;color:#fff;border:1px solid rgb(255 255 255/.28);border-radius:6px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.lo:hover{border-color:#fff}
+
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-ft=dark] .seg button[aria-pressed=true]{color:#000}
 .pair{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
@@ -147,9 +160,10 @@ details summary{cursor:pointer;font-weight:600;padding:8px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body class="locked">
+<div id="gate" role="dialog" aria-labelledby="gt"><form class="gbox" id="gform" autocomplete="off"><div class="ghead"><b id="gt">MBA Simulator</b><span>Corporate Entrepreneurship &amp; Innovation · restricted preview</span></div><div class="gform"><label>Username<input id="gu" name="u" autocomplete="off" required></label><label>Password<input id="gp" name="p" type="password" autocomplete="off" required></label><p class="gerr" id="gerr" role="alert"></p><button class="go" type="submit">Log in</button></div></form></div>
 <header class="top">
-  <div class="row"><div class="brand">MBA Simulator <span>Corporate Entrepreneurship &amp; Innovation</span></div><div class="row" style="margin:0;gap:14px"><button class="tt" id="tt" type="button"></button></div></div>
+  <div class="row"><div class="brand">MBA Simulator <span>Corporate Entrepreneurship &amp; Innovation</span></div><div class="row" style="margin:0;gap:14px"><button class="tt" id="tt" type="button"></button><button class="lo" id="lo" type="button">Log out</button></div></div>
   <div class="stages" id="stages"></div>
 </header>
 <main class="wrap" id="wrap">
@@ -791,8 +805,16 @@ function initFX(){
   for(let i=fxs.length-1;i>=0;i--){const f=fxs[i];if(!f.step(now-f.t0)){f.kill();fxs.splice(i,1)}}
   r2.render(s2,oc)}
  requestAnimationFrame(frame)}
-draw();
-try{initFX()}catch(e){}
+const PASS_HASH='8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';/* SHA-256 of the password */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let started=false;
+function unlock(){document.body.classList.remove('locked');if(!started){started=true;draw();try{initFX()}catch(e){}}else draw()}
+document.getElementById('gform').onsubmit=async e=>{e.preventDefault();const u=document.getElementById('gu').value.trim(),pw=document.getElementById('gp').value,er=document.getElementById('gerr');
+ let ok=false;try{ok=u.toLowerCase()==='player'&&(await sha(pw))===PASS_HASH}catch(x){er.textContent='This browser cannot check the password here. Open the link over https.';return}
+ if(ok){try{sessionStorage.setItem('mbasim-auth','1')}catch(x){}er.textContent='';document.getElementById('gp').value='';unlock()}else{er.textContent='Incorrect username or password.';document.getElementById('gp').value='';document.getElementById('gp').focus()}};
+document.getElementById('lo').onclick=()=>{try{sessionStorage.removeItem('mbasim-auth')}catch(x){}document.body.classList.add('locked');document.getElementById('gu').value='';document.getElementById('gu').focus()};
+let authed=false;try{authed=sessionStorage.getItem('mbasim-auth')==='1'}catch(x){}
+if(authed)unlock();else document.getElementById('gu').focus();
 window.__sim={get S(){return S},ROUNDS};
 }
 </script>
